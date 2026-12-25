@@ -24,3 +24,6 @@ htmlcov/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Python 3.12 virtual environment
+.venv312/
