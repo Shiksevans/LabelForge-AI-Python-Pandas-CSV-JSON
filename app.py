@@ -116,6 +116,7 @@ with st.sidebar:
             "Overview",
             "Dataset Explorer",
             "Schema Manager",
+            "Upload & Validation",
         ],
         label_visibility="collapsed",
     )
@@ -142,6 +143,13 @@ with st.sidebar:
     st.caption("Developed by Evans Shikutwa")
     st.caption("Synthetic demonstration data")
 
+# UPLOAD AND VALIDATION CENTER
+
+if page == "Upload & Validation":
+    from src.upload_page import render_upload_page
+
+    render_upload_page()
+    st.stop()
 
 # LOAD DATASET
 

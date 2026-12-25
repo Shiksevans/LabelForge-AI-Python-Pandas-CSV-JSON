@@ -5,7 +5,10 @@ import json
 from pathlib import Path
 import sys
 import pandas as pd
-from schema_config import DEFAULT_ALLOWED, load_schema
+if __package__:
+    from .schema_config import DEFAULT_ALLOWED, load_schema
+else:
+    from schema_config import DEFAULT_ALLOWED, load_schema
 
 ALLOWED = DEFAULT_ALLOWED
 REQUIRED_COLUMNS = ["record_id", "text", *ALLOWED.keys()]
