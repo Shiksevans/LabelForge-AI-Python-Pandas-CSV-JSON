@@ -119,6 +119,7 @@ with st.sidebar:
             "Upload & Validation",
             "Reviewer Agreement",
             "Reference Evaluation",
+            "Adjudication Workspace",
         ],
         label_visibility="collapsed",
     )
@@ -144,6 +145,15 @@ with st.sidebar:
     st.caption("LabelForge AI")
     st.caption("Developed by Evans Shikutwa")
     st.caption("Synthetic demonstration data")
+
+# INTERACTIVE ADJUDICATION WORKSPACE
+
+if page == "Adjudication Workspace":
+    from src.adjudication_page import render_adjudication_page
+
+    render_adjudication_page()
+    st.stop()
+
 
 # REFERENCE EVALUATION ANALYTICS
 

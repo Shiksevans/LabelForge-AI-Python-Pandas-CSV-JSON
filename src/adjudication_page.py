@@ -1,0 +1,640 @@
+"""LabelForge AI - Interactive Adjudication Workspace."""
+
+from pathlib import Path
+from uuid import uuid4
+
+import pandas as pd
+import streamlit as st
+
+from src.adjudication_utils import (
+    create_workspace,
+    create_demo_workspace,
+    calculate_progress,
+    save_decision,
+    reopen_decision,
+    filter_decisions,
+    export_decisions,
+    export_history,
+    export_final_dataset,
+)
+
+from src.dashboard_utils import (
+    read_uploaded_dataset,
+    read_uploaded_schema,
+)
+
+from src.schema_config import (
+    DEFAULT_ALLOWED,
+    load_schema,
+)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def initialize_workspace(workspace, name):
+
+    st.session_state["adj_workspace"] = workspace
+    st.session_state["adj_workspace_name"] = name
+    st.session_state["adj_workspace_id"] = uuid4().hex
+
+
+def render_adjudication_page():
+
+    # HEADER
+
+    st.markdown(
+        """
+        <div class="hero">
+            <div class="hero-tag">
+                HUMAN REVIEW & QUALITY ASSURANCE
+            </div>
+            <div class="hero-title">
+                Adjudication Workspace
+            </div>
+            <div class="hero-description">
+                Resolve reviewer disagreements, document
+                decisions and generate finalized datasets.
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # INITIALIZE SESSION
+
+    if "adj_workspace" not in st.session_state:
+
+        try:
+
+            initialize_workspace(
+                create_demo_workspace(),
+                "Synthetic Demonstration",
+            )
+
+        except Exception as error:
+
+            st.error(
+                f"Unable to initialize workspace: {error}"
+            )
+            return
+
+    # WORKSPACE MANAGEMENT
+
+    with st.expander("Workspace settings"):
+
+        mode = st.radio(
+            "Select workspace source",
+            [
+                "Demonstration",
+                "Upload Reviewer Files",
+            ],
+            horizontal=True,
+            key="adj_mode",
+        )
+
+        st.warning(
+            "Starting a new workspace replaces current "
+            "decisions. Download your work first."
+        )
+
+        if mode == "Demonstration":
+
+            if st.button(
+                "Start fresh demonstration",
+                key="adj_reset_demo",
+            ):
+
+                initialize_workspace(
+                    create_demo_workspace(),
+                    "Synthetic Demonstration",
+                )
+
+                st.rerun()
+
+        else:
+
+            schema_choice = st.selectbox(
+                "Annotation schema",
+                [
+                    "Customer Support",
+                    "LLM Response Evaluation",
+                    "Upload Custom JSON",
+                ],
+                key="adj_schema_choice",
+            )
+
+            schema = None
+
+            try:
+
+                if schema_choice == "Customer Support":
+
+                    schema = DEFAULT_ALLOWED
+
+                elif schema_choice == "LLM Response Evaluation":
+
+                    schema = load_schema(
+                        ROOT / "examples/custom_schema.json"
+                    )
+
+                else:
+
+                    schema_file = st.file_uploader(
+                        "Custom JSON schema",
+                        type=["json"],
+                        key="adj_schema_upload",
+                    )
+
+                    if schema_file is not None:
+
+                        schema = read_uploaded_schema(
+                            schema_file.getvalue()
+                        )
+
+            except (ValueError, OSError) as error:
+
+                st.error(str(error))
+
+            col1, col2, col3 = st.columns(3)
+
+            with col1:
+
+                source_file = st.file_uploader(
+                    "Source dataset",
+                    type=["csv", "xlsx"],
+                    key="adj_source",
+                )
+
+            with col2:
+
+                reviewer_a_file = st.file_uploader(
+                    "Reviewer A",
+                    type=["csv", "xlsx"],
+                    key="adj_reviewer_a",
+                )
+
+            with col3:
+
+                reviewer_b_file = st.file_uploader(
+                    "Reviewer B",
+                    type=["csv", "xlsx"],
+                    key="adj_reviewer_b",
+                )
+
+            ready = all(
+                item is not None
+                for item in [
+                    source_file,
+                    reviewer_a_file,
+                    reviewer_b_file,
+                    schema,
+                ]
+            )
+
+            if st.button(
+                "Create adjudication workspace",
+                disabled=not ready,
+                type="primary",
+            ):
+
+                try:
+
+                    source = read_uploaded_dataset(
+                        source_file.name,
+                        source_file.getvalue(),
+                    )
+
+                    reviewer_a = read_uploaded_dataset(
+                        reviewer_a_file.name,
+                        reviewer_a_file.getvalue(),
+                    )
+
+                    reviewer_b = read_uploaded_dataset(
+                        reviewer_b_file.name,
+                        reviewer_b_file.getvalue(),
+                    )
+
+                    workspace = create_workspace(
+                        source,
+                        reviewer_a,
+                        reviewer_b,
+                        schema=schema,
+                    )
+
+                    initialize_workspace(
+                        workspace,
+                        "Uploaded Reviewer Datasets",
+                    )
+
+                    st.rerun()
+
+                except Exception as error:
+
+                    st.error(
+                        f"Workspace creation failed: {error}"
+                    )
+
+    # CURRENT WORKSPACE
+
+    workspace = st.session_state["adj_workspace"]
+
+    workspace_id = st.session_state[
+        "adj_workspace_id"
+    ]
+
+    workspace_name = st.session_state[
+        "adj_workspace_name"
+    ]
+
+    progress = calculate_progress(workspace)
+
+    st.caption(
+        f"Active workspace: {workspace_name}"
+    )
+
+    if workspace_name == "Synthetic Demonstration":
+
+        st.info(
+            "You are reviewing disagreements between "
+            "two simulated annotators."
+        )
+
+    if "adj_notice" in st.session_state:
+
+        st.success(
+            st.session_state.pop("adj_notice")
+        )
+
+    # PROGRESS OVERVIEW
+
+    st.subheader("Adjudication progress")
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    col1.metric(
+        "Total Disagreements",
+        progress["total"],
+    )
+
+    col2.metric(
+        "Resolved",
+        progress["resolved"],
+    )
+
+    col3.metric(
+        "Pending",
+        progress["pending"],
+    )
+
+    col4.metric(
+        "Completion",
+        f"{progress['progress']:.2f}%",
+    )
+
+    st.markdown("")
+
+    st.progress(
+        progress["progress"] / 100,
+        text=(
+            f"{progress['resolved']} of "
+            f"{progress['total']} decisions completed"
+        ),
+    )
+
+    if progress["complete"]:
+
+        st.success(
+            "All disagreements resolved. "
+            "Your finalized dataset is ready."
+        )
+
+    else:
+
+        st.warning(
+            f"{progress['pending']} disagreements "
+            "require a decision before final export."
+        )
+
+    st.divider()
+
+    # REVIEW QUEUE
+
+    st.subheader("Review queue")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+
+        status_filter = st.selectbox(
+            "Decision status",
+            ["All", "Pending", "Resolved"],
+            key=f"status_{workspace_id}",
+        )
+
+    with col2:
+
+        field_filter = st.selectbox(
+            "Annotation field",
+            ["All"] + list(workspace["schema"].keys()),
+            key=f"field_{workspace_id}",
+        )
+
+    with col3:
+
+        search = st.text_input(
+            "Search records",
+            placeholder="Record ID or keyword",
+            key=f"search_{workspace_id}",
+        )
+
+    filtered = filter_decisions(
+        workspace,
+        status=status_filter,
+        field=field_filter,
+        search=search,
+    )
+
+    st.caption(
+        f"Showing {len(filtered)} of "
+        f"{progress['total']} disagreements."
+    )
+
+    if not filtered.empty:
+
+        st.dataframe(
+            filtered[
+                [
+                    "record_id",
+                    "field",
+                    "annotator_a_label",
+                    "annotator_b_label",
+                    "adjudication_status",
+                    "adjudicated_label",
+                ]
+            ],
+            hide_index=True,
+            width="stretch",
+        )
+
+        # RECORD SELECTION
+
+        st.divider()
+
+        st.subheader("Decision workspace")
+
+        selected_index = st.selectbox(
+            "Select a disagreement to review",
+            options=filtered.index.tolist(),
+            format_func=lambda i: (
+                f"{filtered.loc[i, 'record_id']} | "
+                f"{filtered.loc[i, 'field']} | "
+                f"{filtered.loc[i, 'adjudication_status']}"
+            ),
+            key=f"record_{workspace_id}",
+        )
+
+        row = filtered.loc[selected_index]
+
+        record_id = row["record_id"]
+        field = row["field"]
+
+        # SOURCE MESSAGE
+
+        with st.container(border=True):
+
+            st.markdown("#### Source message")
+
+            st.caption(
+                f"Record ID: {record_id} | "
+                f"Field: {field}"
+            )
+
+            st.text(row["text"])
+
+        # REVIEWER COMPARISON
+
+        left, right = st.columns(2)
+
+        with left:
+
+            with st.container(border=True):
+
+                st.markdown("#### Reviewer A")
+
+                st.info(
+                    row["annotator_a_label"]
+                    .replace("_", " ")
+                    .title()
+                )
+
+        with right:
+
+            with st.container(border=True):
+
+                st.markdown("#### Reviewer B")
+
+                st.warning(
+                    row["annotator_b_label"]
+                    .replace("_", " ")
+                    .title()
+                )
+
+        # FINAL DECISION
+
+        st.markdown("### Final decision")
+
+        labels = sorted(workspace["schema"][field])
+
+        current_label = row["adjudicated_label"]
+
+        default_index = (
+            labels.index(current_label)
+            if current_label in labels
+            else None
+        )
+
+        revision = len(workspace["history"])
+
+        decision_key = (
+            f"{workspace_id}_{selected_index}_{revision}"
+        )
+
+        with st.form(
+            key=f"decision_form_{decision_key}"
+        ):
+
+            final_label = st.selectbox(
+                "Select final annotation label",
+                options=labels,
+                index=default_index,
+                placeholder="Choose a permitted label",
+                format_func=lambda value: (
+                    value.replace("_", " ").title()
+                ),
+            )
+
+            rationale = st.text_area(
+                "Decision rationale",
+                value=row["adjudication_rationale"],
+                placeholder=(
+                    "Explain why this label is appropriate "
+                    "using the source text and annotation "
+                    "guidelines."
+                ),
+                height=140,
+            )
+
+            submit = st.form_submit_button(
+                "Save decision",
+                type="primary",
+            )
+
+            if submit:
+
+                if final_label is None:
+
+                    st.error(
+                        "Select a final annotation label."
+                    )
+
+                else:
+
+                    try:
+
+                        save_decision(
+                            workspace,
+                            record_id,
+                            field,
+                            final_label,
+                            rationale,
+                        )
+
+                        st.session_state["adj_notice"] = (
+                            f"Decision saved for {record_id}."
+                        )
+
+                        st.rerun()
+
+                    except ValueError as error:
+
+                        st.error(str(error))
+
+        # REOPEN RESOLVED DECISION
+
+        if row["adjudication_status"] == "resolved":
+
+            if st.button(
+                "Reopen decision",
+                key=f"reopen_{decision_key}",
+            ):
+
+                try:
+
+                    reopen_decision(
+                        workspace,
+                        record_id,
+                        field,
+                    )
+
+                    st.session_state["adj_notice"] = (
+                        f"Decision reopened for {record_id}."
+                    )
+
+                    st.rerun()
+
+                except ValueError as error:
+
+                    st.error(str(error))
+
+    else:
+
+        st.info(
+            "No disagreements match the selected filters."
+        )
+
+    # DECISION HISTORY
+
+    st.divider()
+
+    st.subheader("Decision history")
+
+    history = workspace["history"]
+
+    if history:
+
+        st.dataframe(
+            pd.DataFrame(history),
+            hide_index=True,
+            width="stretch",
+        )
+
+    else:
+
+        st.info(
+            "Your decision history will appear here."
+        )
+
+    # EXPORT CENTER
+
+    st.divider()
+
+    st.subheader("Export adjudication results")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+
+        st.download_button(
+            "Download decisions",
+            data=export_decisions(workspace),
+            file_name="adjudication_decisions.csv",
+            mime="text/csv",
+        )
+
+    with col2:
+
+        st.download_button(
+            "Download history",
+            data=export_history(workspace),
+            file_name="decision_history.csv",
+            mime="text/csv",
+            disabled=not bool(history),
+        )
+
+    with col3:
+
+        if progress["complete"]:
+
+            try:
+
+                final_data = export_final_dataset(
+                    workspace
+                )
+
+                st.download_button(
+                    "Download finalized dataset",
+                    data=final_data,
+                    file_name="finalized_dataset.csv",
+                    mime="text/csv",
+                    type="primary",
+                )
+
+            except Exception as error:
+
+                st.error(
+                    f"Final export failed: {error}"
+                )
+
+        else:
+
+            st.button(
+                "Final export locked",
+                disabled=True,
+            )
+
+    st.caption(
+        "Decisions are stored during your active browser "
+        "session. Download your work before refreshing "
+        "the browser or starting a new workspace."
+    )
