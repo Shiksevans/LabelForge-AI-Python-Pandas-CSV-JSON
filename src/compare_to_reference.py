@@ -13,17 +13,39 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from compare_annotations import ALLOWED, LABEL_FIELDS, ANNOTATION_COLUMNS, SOURCE_COLUMNS, cohen_kappa, fmt_kappa, fmt_pct, read_csv, write_csv, blank, safe_pct
+if __package__:
+    from .schema_config import DEFAULT_ALLOWED, load_schema
+    from .compare_annotations import (
+        SOURCE_COLUMNS, cohen_kappa, fmt_kappa,
+        fmt_pct, read_csv, write_csv, blank, safe_pct
+    )
+else:
+    from schema_config import DEFAULT_ALLOWED, load_schema
+    from compare_annotations import (
+        SOURCE_COLUMNS, cohen_kappa, fmt_kappa,
+        fmt_pct, read_csv, write_csv, blank, safe_pct
+    )
 
 
-def compare_to_reference(annotations_path: Path, reference_path: Path, output_dir: Path) -> dict[str, Any]:
+
+def compare_to_reference(
+    annotations_path: Path,
+    reference_path: Path,
+    output_dir: Path,
+    schema: Path | None = None,
+) -> dict[str, Any]:
+
+    allowed = load_schema(schema) if schema else DEFAULT_ALLOWED
+    label_fields = list(allowed)
+    annotation_columns = [*SOURCE_COLUMNS, *label_fields]
+
     for path in (annotations_path, reference_path):
         if not path.exists():
             raise FileNotFoundError(f"Input file not found: {path}")
     annotation_rows, annotation_headers = read_csv(annotations_path)
     reference_rows, reference_headers = read_csv(reference_path)
     issues: list[dict[str, Any]] = []
-    required = ANNOTATION_COLUMNS
+    required = annotation_columns
     for file_label, headers in [("annotations", annotation_headers), ("reference", reference_headers)]:
         missing = [column for column in required if column not in headers]
         if missing:
@@ -60,7 +82,7 @@ def compare_to_reference(annotations_path: Path, reference_path: Path, output_di
 
     def labels_valid(row: dict[str, str], field: str) -> bool:
         value = row.get(field, "").strip()
-        return not blank(value) and value in ALLOWED[field]
+        return not blank(value) and value in allowed[field]
 
     field_rows = []
     disagreements = []
@@ -72,30 +94,30 @@ def compare_to_reference(annotations_path: Path, reference_path: Path, output_di
         a, r = annotation_map[record_id], reference_map[record_id]
         if a.get("text", "").strip() != r.get("text", "").strip():
             issues.append({"file":"annotations", "record_id":record_id, "row":"", "issue":"text_mismatch", "detail":"Annotation text differs from reference text; record excluded from comparison."})
-        for field in LABEL_FIELDS:
+        for field in label_fields:
             val = a.get(field, "").strip()
             if blank(val):
                 issues.append({"file":"annotations", "record_id":record_id, "row":"", "issue":"missing_label", "detail":f"Missing '{field}' label."})
-            elif val not in ALLOWED[field]:
+            elif val not in allowed[field]:
                 issues.append({"file":"annotations", "record_id":record_id, "row":"", "issue":"invalid_label", "detail":f"'{val}' is not allowed for '{field}'."})
             ref_val = r.get(field, "").strip()
-            if blank(ref_val) or ref_val not in ALLOWED[field]:
+            if blank(ref_val) or ref_val not in allowed[field]:
                 issues.append({"file":"reference", "record_id":record_id, "row":"", "issue":"invalid_reference_label", "detail":f"Reference '{field}' label '{ref_val}' is missing or invalid."})
 
     usable_ids = [rid for rid in common_text_ids if annotation_map[rid].get("text", "").strip() == reference_map[rid].get("text", "").strip()]
     for record_id in usable_ids:
         a, r = annotation_map[record_id], reference_map[record_id]
-        if all(labels_valid(a, field) and labels_valid(r, field) for field in LABEL_FIELDS):
+        if all(labels_valid(a, field) and labels_valid(r, field) for field in label_fields):
             complete_valid += 1
-            if all(a[field] == r[field] for field in LABEL_FIELDS):
+            if all(a[field] == r[field] for field in label_fields):
                 exact_all_fields += 1
 
-    for field in LABEL_FIELDS:
+    for field in label_fields:
         comparable = [rid for rid in usable_ids if labels_valid(annotation_map[rid], field) and labels_valid(reference_map[rid], field)]
         observed = [annotation_map[rid][field] for rid in comparable]
         expected = [reference_map[rid][field] for rid in comparable]
         matches = sum(x == y for x, y in zip(observed, expected))
-        kappa = cohen_kappa(observed, expected, ALLOWED[field])
+        kappa = cohen_kappa(observed, expected, allowed[field])
         field_rows.append({
             "field":field,
             "source_reference_rows":len(reference_rows),
@@ -107,8 +129,8 @@ def compare_to_reference(annotations_path: Path, reference_path: Path, output_di
             "note":"Kappa is undefined when expected agreement is 1.0 or no comparable labels exist." if kappa is None else "Reference-agreement statistic; interpret in context of this synthetic benchmark.",
         })
         c = Counter(zip(observed, expected))
-        for ann_label in sorted(ALLOWED[field]):
-            for ref_label in sorted(ALLOWED[field]):
+        for ann_label in sorted(allowed[field]):
+            for ref_label in sorted(allowed[field]):
                 if c[(ann_label,ref_label)]:
                     confusion.append({"field":field,"annotation_label":ann_label,"reference_label":ref_label,"count":c[(ann_label,ref_label)]})
         for rid in comparable:
@@ -151,7 +173,7 @@ def compare_to_reference(annotations_path: Path, reference_path: Path, output_di
         "## Scope and method", "",
         f"- Annotation file: `{annotations_path}` ({len(annotation_rows)} rows).",
         f"- Reference file: `{reference_path}` ({len(reference_rows)} rows).",
-        "- Exact agreement is calculated separately for intent, sentiment, urgency, and review_required.",
+        "- Exact agreement is calculated separately for each configured annotation field.",
         "- Cohen's kappa is also reported where mathematically defined.",
         "- Rows with text mismatch, missing labels, or invalid values are excluded from the affected field's comparison and recorded in validation output.",
         "", "## Per-field results", "",
@@ -162,12 +184,12 @@ def compare_to_reference(annotations_path: Path, reference_path: Path, output_di
         lines.append(f"| {m['field']} | {m['paired_valid_n']} | {m['matches']} | {m['disagreements']} | {fmt_pct(m['exact_agreement_percent'])} | {fmt_kappa(m['cohens_kappa_vs_reference'])} |")
     lines += [
         "", "## Completion and disagreement summary", "",
-        f"- Rows with valid annotation and reference labels for all four fields: {complete_valid} of {len(reference_ids)}.",
-        f"- Rows matching the reference on all four fields: {exact_all_fields} of {len(reference_ids)}.",
+        f"- Rows with valid annotation and reference labels for all configured fields: {complete_valid} of {len(reference_ids)}.",
+        f"- Rows matching the reference on all configured fields: {exact_all_fields} of {len(reference_ids)}.",
         f"- Field-level label disagreements ready for review: {len(disagreements)}.",
         f"- Validation issues: {len(issues)}.",
         "", "## Interpretation and limitations", "",
-        "- The existing reference labels are synthetic, authored portfolio labels, not an independently verified gold standard.",
+        "- The bundled reference labels are synthetic. The reliability of custom reference labels depends on their source and validation.",
         "- These results describe agreement with the reference dataset. They must not be described as inter-annotator agreement or proof of objective correctness.",
         "- Complete status means all expected rows and labels are present and valid. A complete file can still have disagreements.",
         "- Review disagreements manually against the handbook. Record adjudication and reasons rather than silently replacing labels.",
@@ -189,9 +211,20 @@ def main() -> int:
     parser.add_argument("--annotations", default=str(root/"data/unlabeled_batch.csv"), help="Completed annotation file (default: data/unlabeled_batch.csv)")
     parser.add_argument("--reference", default=str(root/"data/annotation_dataset.csv"), help="Reference-labeled dataset (default: data/annotation_dataset.csv)")
     parser.add_argument("--output-dir", default=str(root/"reports/reference_comparison"), help="Directory for output files")
+    parser.add_argument(
+        "--schema",
+        type=Path,
+        default=None,
+        help="Optional JSON annotation schema",
+    )
     args = parser.parse_args()
     try:
-        report = compare_to_reference(Path(args.annotations), Path(args.reference), Path(args.output_dir))
+        report = compare_to_reference(
+            Path(args.annotations),
+            Path(args.reference),
+            Path(args.output_dir),
+            schema=args.schema,
+        )
     except (OSError, ValueError, csv.Error) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
