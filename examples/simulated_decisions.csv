@@ -1,0 +1,7 @@
+record_id,text,field,annotator_a_label,annotator_b_label,issue,adjudication_status,adjudicated_label,adjudication_rationale
+LF012,I need help changing my two-factor authentication settings.,intent,product_feedback,technical_support,label_disagreement,resolved,account_access,Two-factor authentication concerns account security and access.
+LF008,"I love the service, but the latest update removed my favorite feature.",sentiment,mixed,positive,label_disagreement,resolved,mixed,The customer expresses both appreciation and dissatisfaction.
+LF003,"My package arrived two days late, but the product works perfectly.",urgency,medium,low,label_disagreement,resolved,medium,Late delivery indicates customer impact without a high urgency trigger.
+LF018,Please stop sending promotional emails to this address.,urgency,low,medium,label_disagreement,resolved,medium,The promotional email opt-out requires action under the annotation handbook.
+LF004,The app crashes every time I open the settings page.,review_required,human_review,no_review,label_disagreement,resolved,human_review,Repeated application crashes require technical escalation and human assessment.
+LF025,Everything arrived safely. No complaints at all.,review_required,no_review,human_review,label_disagreement,resolved,no_review,Successful delivery with no complaints requires no escalation.

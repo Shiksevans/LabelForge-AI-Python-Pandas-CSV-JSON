@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "row_count": 60,
+  "unique_record_ids": 60,
+  "duplicate_id_rows": 0,
+  "empty_text_rows": 0,
+  "missing_values_by_column": {
+    "record_id": 0,
+    "text": 0,
+    "intent": 0,
+    "sentiment": 0,
+    "urgency": 0,
+    "review_required": 0
+  },
+  "invalid_label_details": {},
+  "label_distributions": {
+    "intent": {
+      "account_access": 8,
+      "billing": 16,
+      "product_feedback": 25,
+      "shipping": 9,
+      "technical_support": 2
+    },
+    "sentiment": {
+      "mixed": 2,
+      "negative": 13,
+      "neutral": 39,
+      "positive": 6
+    },
+    "urgency": {
+      "high": 5,
+      "low": 48,
+      "medium": 7
+    },
+    "review_required": {
+      "human_review": 5,
+      "no_review": 55
+    }
+  },
+  "error_count": 0,
+  "errors": [],
+  "warnings": [],
+  "note": "Structural validation only; a PASS does not establish semantic label correctness."
+}
