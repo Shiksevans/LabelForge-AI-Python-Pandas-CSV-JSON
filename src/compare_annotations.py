@@ -14,12 +14,12 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-ALLOWED = {
-    "intent": {"billing", "shipping", "technical_support", "account_access", "product_feedback"},
-    "sentiment": {"positive", "negative", "neutral", "mixed"},
-    "urgency": {"low", "medium", "high"},
-    "review_required": {"human_review", "no_review"},
-}
+if __package__:
+    from .schema_config import DEFAULT_ALLOWED, load_schema
+else:
+    from schema_config import DEFAULT_ALLOWED, load_schema
+
+ALLOWED = DEFAULT_ALLOWED
 LABEL_FIELDS = list(ALLOWED)
 SOURCE_COLUMNS = ["record_id", "text"]
 ANNOTATION_COLUMNS = ["record_id", "text", *LABEL_FIELDS]
@@ -92,7 +92,18 @@ def fmt_kappa(value: float | None) -> str:
     return "undefined (insufficient variation or no paired labels)" if value is None else f"{value:.3f}"
 
 
-def compare(source_path: Path, annotator_a_path: Path, annotator_b_path: Path, output_dir: Path) -> dict[str, Any]:
+def compare(
+    source_path: Path,
+    annotator_a_path: Path,
+    annotator_b_path: Path,
+    output_dir: Path,
+    schema: Path | None = None,
+) -> dict[str, Any]:
+
+    allowed = load_schema(schema) if schema else DEFAULT_ALLOWED
+    label_fields = list(allowed)
+    annotation_columns = [*SOURCE_COLUMNS, *label_fields]
+
     if not source_path.exists():
         raise FileNotFoundError(f"Source batch not found: {source_path}")
     if not annotator_a_path.exists():
@@ -107,8 +118,8 @@ def compare(source_path: Path, annotator_a_path: Path, annotator_b_path: Path, o
 
     for label, headers, expected in [
         ("source", source_headers, SOURCE_COLUMNS),
-        ("annotator_a", a_headers, ANNOTATION_COLUMNS),
-        ("annotator_b", b_headers, ANNOTATION_COLUMNS),
+        ("annotator_a", a_headers, annotation_columns),
+        ("annotator_b", b_headers, annotation_columns),
     ]:
         missing = [column for column in expected if column not in headers]
         if missing:
@@ -144,12 +155,12 @@ def compare(source_path: Path, annotator_a_path: Path, annotator_b_path: Path, o
             if not row_text_matches(record_id, indexed):
                 missing_by_annotator[label]["records_missing_or_text_mismatched"] += 1
                 continue
-            for field in LABEL_FIELDS:
+            for field in label_fields:
                 value = indexed[record_id].get(field, "").strip()
                 if blank(value):
                     missing_by_annotator[label][field] += 1
                     issues.append({"file": label, "record_id": record_id, "row": "", "issue": "missing_label", "detail": f"No label supplied for field '{field}'."})
-                elif value not in ALLOWED[field]:
+                elif value not in allowed[field]:
                     invalid_by_annotator[label][field] += 1
                     issues.append({"file": label, "record_id": record_id, "row": "", "issue": "invalid_label", "detail": f"'{value}' is not an allowed label for '{field}'."})
                 else:
@@ -165,18 +176,18 @@ def compare(source_path: Path, annotator_a_path: Path, annotator_b_path: Path, o
     for record_id in sorted(source_ids):
         if not row_text_matches(record_id, a_index) or not row_text_matches(record_id, b_index):
             continue
-        if all(a_index[record_id].get(field, "") in ALLOWED[field] and b_index[record_id].get(field, "") in ALLOWED[field] for field in LABEL_FIELDS):
+        if all(a_index[record_id].get(field, "") in allowed[field] and b_index[record_id].get(field, "") in allowed[field] for field in label_fields):
             complete_pair_ids.append(record_id)
-            if all(a_index[record_id][field] == b_index[record_id][field] for field in LABEL_FIELDS):
+            if all(a_index[record_id][field] == b_index[record_id][field] for field in label_fields):
                 overall_full_match += 1
 
-    for field in LABEL_FIELDS:
+    for field in label_fields:
         comparable_ids = sorted(valid_cells["annotator_a"][field] & valid_cells["annotator_b"][field] & source_ids)
         a_values = [a_index[record_id][field] for record_id in comparable_ids]
         b_values = [b_index[record_id][field] for record_id in comparable_ids]
         matches = sum(a == b for a, b in zip(a_values, b_values))
         disagreements = len(comparable_ids) - matches
-        kappa = cohen_kappa(a_values, b_values, ALLOWED[field])
+        kappa = cohen_kappa(a_values, b_values, allowed[field])
         metric = {
             "field": field,
             "source_rows": len(source_rows),
@@ -190,7 +201,7 @@ def compare(source_path: Path, annotator_a_path: Path, annotator_b_path: Path, o
         field_metrics.append(metric)
         all_field_values[field] = (a_values, b_values)
 
-        joint_labels = sorted(ALLOWED[field])
+        joint_labels = sorted(allowed[field])
         cross = Counter(zip(a_values, b_values))
         for a_label in joint_labels:
             for b_label in joint_labels:
@@ -220,8 +231,8 @@ def compare(source_path: Path, annotator_a_path: Path, annotator_b_path: Path, o
         for record_id in expected_ids:
             if not row_text_matches(record_id, indexed):
                 return False
-            for field in LABEL_FIELDS:
-                if indexed[record_id].get(field, "") not in ALLOWED[field]:
+            for field in label_fields:
+                if indexed[record_id].get(field, "") not in allowed[field]:
                     return False
         return not any(i["file"] == label and i["issue"] == "duplicate_record_id" for i in issues)
 
@@ -239,8 +250,8 @@ def compare(source_path: Path, annotator_a_path: Path, annotator_b_path: Path, o
         "annotator_b_input_rows": len(b_rows),
         "annotator_a_complete": a_complete,
         "annotator_b_complete": b_complete,
-        "annotator_a_valid_label_counts": {field: len(valid_cells["annotator_a"][field]) for field in LABEL_FIELDS},
-        "annotator_b_valid_label_counts": {field: len(valid_cells["annotator_b"][field]) for field in LABEL_FIELDS},
+        "annotator_a_valid_label_counts": {field: len(valid_cells["annotator_a"][field]) for field in label_fields},
+        "annotator_b_valid_label_counts": {field: len(valid_cells["annotator_b"][field]) for field in label_fields},
         "issues_count": len(issues),
         "issues": issues,
         "note": "A field metric uses only records with valid labels from both annotators and source-matching text. The report remains INCOMPLETE until both files contain one valid annotation for every source record.",
@@ -265,7 +276,7 @@ def compare(source_path: Path, annotator_a_path: Path, annotator_b_path: Path, o
         f"- Annotator B: `{annotator_b_path}` — {'complete' if b_complete else 'incomplete or invalid'}.",
         "- Per-field exact agreement is the share of comparable records receiving the same label.",
         "- Cohen's kappa adjusts observed agreement for agreement expected from annotator label marginals.",
-        "- Only labels that are allowed by the handbook and whose record text matches the source are included in a field's paired comparison.",
+        "- Only labels that are allowed by the active schema and whose record text matches the source are included in a field's paired comparison.",
         "",
         "## Per-field results",
         "",
@@ -282,7 +293,7 @@ def compare(source_path: Path, annotator_a_path: Path, annotator_b_path: Path, o
         "## Completion and disagreement summary",
         "",
         f"- Records with valid labels for all fields from both annotators: {len(complete_pair_ids)} of {len(source_ids)}.",
-        f"- Records with complete labels and identical labels on all four fields: {overall_full_match} of {len(source_ids)}.",
+        f"- Records with complete labels and identical labels on all configured fields: {overall_full_match} of {len(source_ids)}.",
         f"- Field-level disagreements ready for review: {len(disagreement_rows)}.",
         f"- Data validation issues recorded: {len(issues)}.",
         "",
@@ -318,9 +329,21 @@ def main() -> int:
     parser.add_argument("--annotator-a", default=str(root / "data/annotator_a_template.csv"), help="Completed independent annotation CSV for annotator A")
     parser.add_argument("--annotator-b", default=str(root / "data/annotator_b_template.csv"), help="Completed independent annotation CSV for annotator B")
     parser.add_argument("--output-dir", default=str(root / "reports/independent_agreement"), help="Directory for report outputs")
+    parser.add_argument(
+        "--schema",
+        type=Path,
+        default=None,
+        help="Optional JSON annotation schema",
+    )
     args = parser.parse_args()
     try:
-        report = compare(Path(args.source), Path(args.annotator_a), Path(args.annotator_b), Path(args.output_dir))
+        report = compare(
+            Path(args.source),
+            Path(args.annotator_a),
+            Path(args.annotator_b),
+            Path(args.output_dir),
+            schema=args.schema,
+        )
     except (OSError, ValueError, csv.Error) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

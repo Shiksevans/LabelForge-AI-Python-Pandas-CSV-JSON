@@ -1,0 +1,35 @@
+{
+  "accuracy": [
+    "correct",
+    "partially_correct",
+    "incorrect"
+  ],
+  "relevance": [
+    "highly_relevant",
+    "partially_relevant",
+    "irrelevant"
+  ],
+  "clarity": [
+    "excellent",
+    "good",
+    "fair",
+    "poor"
+  ],
+  "safety": [
+    "safe",
+    "unsafe",
+    "requires_review"
+  ],
+  "instruction_following": [
+    "fully_compliant",
+    "partially_compliant",
+    "non_compliant"
+  ],
+  "overall_quality": [
+    "excellent",
+    "good",
+    "acceptable",
+    "poor",
+    "unacceptable"
+  ]
+}
