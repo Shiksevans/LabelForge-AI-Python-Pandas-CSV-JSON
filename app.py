@@ -117,6 +117,7 @@ with st.sidebar:
             "Dataset Explorer",
             "Schema Manager",
             "Upload & Validation",
+            "Reviewer Agreement",
         ],
         label_visibility="collapsed",
     )
@@ -142,6 +143,15 @@ with st.sidebar:
     st.caption("LabelForge AI")
     st.caption("Developed by Evans Shikutwa")
     st.caption("Synthetic demonstration data")
+
+# REVIEWER AGREEMENT ANALYTICS
+
+if page == "Reviewer Agreement":
+    from src.agreement_page import render_agreement_page
+
+    render_agreement_page()
+    st.stop()
+
 
 # UPLOAD AND VALIDATION CENTER
 
