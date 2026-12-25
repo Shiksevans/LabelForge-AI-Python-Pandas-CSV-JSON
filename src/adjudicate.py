@@ -6,9 +6,9 @@ import csv
 from pathlib import Path
 
 if __package__:
-    from .schema_config import DEFAULT_ALLOWED
+    from .schema_config import DEFAULT_ALLOWED, load_schema
 else:
-    from schema_config import DEFAULT_ALLOWED
+    from schema_config import DEFAULT_ALLOWED, load_schema
 
 
 SOURCE_COLUMNS = ["record_id", "text"]
@@ -56,15 +56,26 @@ def load_csv(path, columns, keys):
     return records
 
 
-def adjudicate(source, annotator_a, annotator_b, decisions, output):
+def adjudicate(
+    source,
+    annotator_a,
+    annotator_b,
+    decisions,
+    output,
+    schema=None,
+):
+    allowed = load_schema(schema) if schema else DEFAULT_ALLOWED
+    label_fields = list(allowed)
+    annotation_columns = [*SOURCE_COLUMNS, *label_fields]
+
     records = load_csv(source, SOURCE_COLUMNS, ["record_id"])
 
     left = load_csv(
-        annotator_a, ANNOTATION_COLUMNS, ["record_id"]
+        annotator_a, annotation_columns, ["record_id"]
     )
 
     right = load_csv(
-        annotator_b, ANNOTATION_COLUMNS, ["record_id"]
+        annotator_b, annotation_columns, ["record_id"]
     )
 
     reviews = load_csv(
@@ -94,11 +105,11 @@ def adjudicate(source, annotator_a, annotator_b, decisions, output):
         ):
             raise ValueError(f"{record_id}: Source text mismatch.")
 
-        for field, allowed in DEFAULT_ALLOWED.items():
+        for field, valid_labels in allowed.items():
             label_a = left[key][field]
             label_b = right[key][field]
 
-            if label_a not in allowed or label_b not in allowed:
+            if label_a not in valid_labels or label_b not in valid_labels:
                 raise ValueError(
                     f"{record_id}: Invalid label for {field}"
                 )
@@ -136,7 +147,7 @@ def adjudicate(source, annotator_a, annotator_b, decisions, output):
             final_label = review["adjudicated_label"]
             rationale = review["adjudication_rationale"]
 
-            if final_label not in allowed:
+            if final_label not in valid_labels:
                 raise ValueError(
                     f"{record_id}: Invalid final label for {field}"
                 )
@@ -169,7 +180,7 @@ def adjudicate(source, annotator_a, annotator_b, decisions, output):
 
     with output.open("x", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(
-            file, fieldnames=ANNOTATION_COLUMNS
+            file, fieldnames=annotation_columns
         )
         writer.writeheader()
         writer.writerows(final_rows)
@@ -204,6 +215,12 @@ def main():
         "--output", default="data/adjudicated_dataset.csv"
     )
 
+    parser.add_argument(
+        "--schema",
+        type=Path,
+        default=None,
+        help="Optional JSON annotation schema",
+    )
     args = parser.parse_args()
 
     try:
@@ -213,6 +230,7 @@ def main():
             args.annotator_b,
             args.decisions,
             args.output,
+            schema=args.schema,
         )
         return 0 if success else 1
 
