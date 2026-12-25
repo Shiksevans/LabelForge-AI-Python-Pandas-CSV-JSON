@@ -118,6 +118,7 @@ with st.sidebar:
             "Schema Manager",
             "Upload & Validation",
             "Reviewer Agreement",
+            "Reference Evaluation",
         ],
         label_visibility="collapsed",
     )
@@ -143,6 +144,15 @@ with st.sidebar:
     st.caption("LabelForge AI")
     st.caption("Developed by Evans Shikutwa")
     st.caption("Synthetic demonstration data")
+
+# REFERENCE EVALUATION ANALYTICS
+
+if page == "Reference Evaluation":
+    from src.reference_page import render_reference_page
+
+    render_reference_page()
+    st.stop()
+
 
 # REVIEWER AGREEMENT ANALYTICS
 
