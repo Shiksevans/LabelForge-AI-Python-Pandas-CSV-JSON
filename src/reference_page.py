@@ -7,6 +7,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.expanded_reference import MODES, evaluate_expanded
 from src.reference_utils import (
     run_reference_demo,
     run_reference_analysis,
@@ -72,16 +73,23 @@ def render_reference_page():
             "Completed Annotations",
             "Simulated Errors",
             "Incomplete Annotations",
+            *MODES,
             "Upload Your Own Datasets",
         ],
         key="reference_mode",
     )
 
+    prefix = mode.lower().replace(" ", "_") + "_" if mode in MODES else ""
     result = None
 
     try:
 
-        if mode == "Completed Annotations":
+        if mode in MODES:
+            st.info(MODES[mode])
+            with st.spinner("Comparing 1,000 synthetic records..."):
+                result = evaluate_expanded(mode)
+
+        elif mode == "Completed Annotations":
 
             st.info(
                 "Comparing adjudicated synthetic annotations "
@@ -678,7 +686,7 @@ def render_reference_page():
             data=filtered.to_csv(
                 index=False
             ).encode("utf-8-sig"),
-            file_name="reference_mismatches.csv",
+            file_name=prefix + "reference_mismatches.csv",
             mime="text/csv",
         )
 
@@ -715,7 +723,7 @@ def render_reference_page():
     st.download_button(
         "Download complete evaluation ZIP",
         data=result["archive"],
-        file_name="labelforge_reference_evaluation.zip",
+        file_name=prefix + "labelforge_reference_evaluation.zip",
         mime="application/zip",
         type="primary",
     )
