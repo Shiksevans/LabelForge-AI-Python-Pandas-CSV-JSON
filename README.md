@@ -3,7 +3,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-143653)
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-00766D)
 ![pandas and Plotly](https://img.shields.io/badge/Analysis-pandas%20%2B%20Plotly-143653)
-![171 local tests at 504494d](https://img.shields.io/badge/Local%20tests-171%20at%20504494d-00766D)
+[![LabelForge CI](https://github.com/Shiksevans/LabelForge-AI-Python-Pandas-CSV-JSON/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/Shiksevans/LabelForge-AI-Python-Pandas-CSV-JSON/actions/workflows/tests.yml)
 
 LabelForge AI helps reviewers find and resolve inconsistent labels in customer-support messages. It checks CSV and Excel files against an annotation schema, compares two reviewers, and records the reasoning behind each final decision.
 

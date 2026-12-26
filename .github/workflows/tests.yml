@@ -1,0 +1,45 @@
+name: LabelForge CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt coverage==7.18.0
+      - name: Run unit tests with branch coverage
+        id: suite
+        run: python -m coverage run --branch --source=src,app -m unittest discover -s tests -v
+      - name: Require 80 percent combined coverage
+        if: ${{ !cancelled() && steps.suite.outcome != 'skipped' }}
+        run: python -m coverage report -m --precision=2 --fail-under=80
+      - name: Build HTML report
+        if: ${{ !cancelled() && steps.suite.outcome != 'skipped' }}
+        run: python -m coverage html
+      - name: Save coverage report
+        if: ${{ !cancelled() && hashFiles('htmlcov/index.html') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: labelforge-coverage
+          path: htmlcov/
+          retention-days: 14
