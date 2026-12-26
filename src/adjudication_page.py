@@ -5,6 +5,7 @@ from uuid import uuid4
 
 import pandas as pd
 import streamlit as st
+from src import lf_brand as lf
 
 from src.expanded_adjudication import NAME, create_expanded_workspace, queue_page
 from src.adjudication_utils import (
@@ -50,22 +51,10 @@ def render_adjudication_page():
 
     # HEADER
 
-    st.markdown(
-        """
-        <div class="hero">
-            <div class="hero-tag">
-                HUMAN REVIEW & QUALITY ASSURANCE
-            </div>
-            <div class="hero-title">
-                Adjudication Workspace
-            </div>
-            <div class="hero-description">
-                Resolve reviewer disagreements, document
-                decisions and generate finalized datasets.
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    lf.banner(
+        'HUMAN REVIEW & QUALITY ASSURANCE',
+        'Adjudication Workspace',
+        'Resolve reviewer disagreements, document decisions and generate finalized datasets.',
     )
 
     # INITIALIZE SESSION
@@ -525,20 +514,37 @@ def render_adjudication_page():
         else:
             st.caption(f"Showing {matched} of {progress['total']} disagreements.")
 
-        st.dataframe(
-            filtered[
-                [
-                    "record_id",
-                    "field",
-                    "annotator_a_label",
-                    "annotator_b_label",
-                    "adjudication_status",
-                    "adjudicated_label",
-                ]
-            ],
-            hide_index=True,
-            width="stretch",
-        )
+        # Format a copy so filters, saved decisions and exports keep raw values.
+        labels = {
+            "record_id": "Record ID",
+            "field": "Annotation Field",
+            "annotator_a_label": "Reviewer A",
+            "annotator_b_label": "Reviewer B",
+            "adjudication_status": "Status",
+            "adjudicated_label": "Final Decision",
+        }
+        preview = filtered[list(labels)].copy()
+        for column in ("field", "annotator_a_label", "annotator_b_label", "adjudicated_label"):
+            preview[column] = preview[column].replace({
+                "billing": "Billing",
+                "shipping": "Shipping",
+                "positive": "Positive",
+                "negative": "Negative",
+                "neutral": "Neutral",
+                "mixed": "Mixed",
+                "low": "Low",
+                "medium": "Medium",
+                "high": "High",
+                "intent": "Intent", "review_required": "Review Required",
+                "sentiment": "Sentiment", "urgency": "Urgency",
+                "technical_support": "Technical Support", "account_access": "Account Access",
+                "product_feedback": "Product Feedback", "human_review": "Human Review",
+                "no_review": "No Review",
+            })
+        preview["adjudication_status"] = preview["adjudication_status"].replace({
+            "pending": "🟠 Pending", "resolved": "🟢 Resolved",
+        })
+        st.dataframe(preview.rename(columns=labels), hide_index=True, width="stretch")
 
         # RECORD SELECTION
 

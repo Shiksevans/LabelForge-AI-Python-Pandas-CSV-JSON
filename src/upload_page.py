@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from src import lf_brand as lf
 
 from src.schema_config import DEFAULT_ALLOWED, load_schema
 
@@ -22,22 +23,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def render_upload_page():
 
-    st.markdown(
-        """
-        <div class="hero">
-            <div class="hero-tag">
-                DATA QUALITY WORKSPACE
-            </div>
-            <div class="hero-title">
-                Upload & Validation
-            </div>
-            <div class="hero-description">
-                Upload annotation datasets, identify
-                quality issues and generate validation reports.
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    lf.banner(
+        'DATA QUALITY WORKSPACE',
+        'Upload & Validation',
+        'Upload annotation datasets, identify quality issues and generate validation reports.',
     )
 
     st.subheader("01 · Configure your dataset")
@@ -322,7 +311,7 @@ def render_upload_page():
                     ),
                 )
 
-                st.plotly_chart(
+                lf.chart(
                     fig,
                     width="stretch",
                 )

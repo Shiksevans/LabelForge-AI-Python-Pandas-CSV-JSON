@@ -6,6 +6,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+from src import lf_brand as lf
 
 from src.agreement_utils import (
     run_demo_analysis,
@@ -37,23 +38,10 @@ def render_agreement_page():
 
     # HEADER
 
-    st.markdown(
-        """
-        <div class="hero">
-            <div class="hero-tag">
-                ANNOTATION QUALITY ANALYTICS
-            </div>
-            <div class="hero-title">
-                Reviewer Agreement
-            </div>
-            <div class="hero-description">
-                Compare independent annotation files,
-                measure consistency and investigate
-                reviewer disagreements.
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    lf.banner(
+        'ANNOTATION QUALITY ANALYTICS',
+        'Reviewer Agreement',
+        'Compare independent annotation files, measure consistency and investigate reviewer disagreements.',
     )
 
     # ANALYSIS MODE
@@ -454,7 +442,7 @@ def render_agreement_page():
                 ),
             )
 
-            st.plotly_chart(
+            lf.chart(
                 fig,
                 width="stretch",
             )
@@ -506,7 +494,7 @@ def render_agreement_page():
                     line_color="#94A3B8",
                 )
 
-                st.plotly_chart(
+                lf.chart(
                     fig,
                     width="stretch",
                 )
@@ -569,6 +557,11 @@ def render_agreement_page():
         "Agreement",
         "Kappa",
     ]
+
+    display_metrics["Field"] = display_metrics["Field"].replace({
+        "intent": "Intent", "review_required": "Review Required",
+        "sentiment": "Sentiment", "urgency": "Urgency",
+    })
 
     st.dataframe(
         display_metrics,
@@ -671,7 +664,7 @@ def render_agreement_page():
             autorange="reversed"
         )
 
-        st.plotly_chart(
+        lf.chart(
             fig,
             width="stretch",
         )

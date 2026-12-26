@@ -6,6 +6,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+from src import lf_brand as lf
 
 from src.expanded_reference import MODES, evaluate_expanded
 from src.reference_utils import (
@@ -46,23 +47,10 @@ def render_reference_page():
 
     # HEADER
 
-    st.markdown(
-        """
-        <div class="hero">
-            <div class="hero-tag">
-                REFERENCE BENCHMARKING
-            </div>
-            <div class="hero-title">
-                Reference Evaluation
-            </div>
-            <div class="hero-description">
-                Evaluate annotation consistency against
-                reference labels, investigate mismatches
-                and export quality reports.
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    lf.banner(
+        'REFERENCE BENCHMARKING',
+        'Reference Evaluation',
+        'Evaluate annotation consistency against reference labels, investigate mismatches and export quality reports.',
     )
 
     # EVALUATION MODE
@@ -403,7 +391,7 @@ def render_reference_page():
                     ),
                 )
 
-                st.plotly_chart(
+                lf.chart(
                     fig,
                     width="stretch",
                 )
@@ -455,7 +443,7 @@ def render_reference_page():
                     ),
                 )
 
-                st.plotly_chart(
+                lf.chart(
                     fig,
                     width="stretch",
                 )
@@ -583,7 +571,7 @@ def render_reference_page():
 
         fig.update_yaxes(autorange="reversed")
 
-        st.plotly_chart(
+        lf.chart(
             fig,
             width="stretch",
         )

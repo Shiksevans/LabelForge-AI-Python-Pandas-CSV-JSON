@@ -3,6 +3,7 @@ from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from src import lf_brand as lf
 
 from src.schema_config import DEFAULT_ALLOWED
 
@@ -11,7 +12,7 @@ from src.schema_config import DEFAULT_ALLOWED
 
 st.set_page_config(
     page_title="LabelForge AI",
-    page_icon="◆",
+    page_icon=lf.ICON,
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -34,81 +35,12 @@ COLORS = [
 
 
 # DASHBOARD STYLING
-
-st.markdown(
-    """
-    <style>
-
-    .block-container {
-        padding-top: 2rem;
-        padding-bottom: 3rem;
-    }
-
-    [data-testid="stMetric"] {
-        background: white;
-        border: 1px solid #E2E8F0;
-        border-radius: 16px;
-        padding: 22px;
-        box-shadow: 0 3px 12px rgba(15,23,42,0.04);
-    }
-
-    [data-testid="stMetricValue"] {
-        color: #0F172A;
-        font-weight: 700;
-    }
-
-    [data-testid="stMetricLabel"] {
-        color: #64748B;
-    }
-
-    [data-testid="stSidebar"] {
-        border-right: 1px solid #E2E8F0;
-    }
-
-    .hero {
-        background: linear-gradient(
-            120deg, #0F172A 0%, #134E4A 100%
-        );
-        padding: 32px;
-        border-radius: 18px;
-        margin-bottom: 24px;
-    }
-
-    .hero-title {
-        color: white;
-        font-size: 34px;
-        font-weight: 750;
-        margin-bottom: 8px;
-    }
-
-    .hero-description {
-        color: #CBD5E1;
-        font-size: 16px;
-    }
-
-    .hero-tag {
-        color: #5EEAD4;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        margin-bottom: 12px;
-    }
-
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-
-# SIDEBAR
+st.markdown("<style>" + lf.css() + "</style>", unsafe_allow_html=True)
 
 with st.sidebar:
-    st.markdown("## ◆ LabelForge AI")
-    st.caption("ANNOTATION INTELLIGENCE LAB")
-
+    lf.sidebar_brand()
     st.divider()
-
-    st.markdown("### Workspace")
+    st.caption("WORKSPACE")
 
     page = st.radio(
         "Navigation",
@@ -127,7 +59,7 @@ with st.sidebar:
 
     st.divider()
 
-    st.markdown("### Dataset")
+    st.caption("DATASET")
 
     dataset_options = {
         "Reference Dataset": "annotation_dataset.csv",
@@ -147,7 +79,8 @@ with st.sidebar:
 
     st.divider()
 
-    st.caption("LabelForge AI")
+    st.caption("The active dataset applies to Overview and Dataset Explorer.")
+    st.divider()
     st.caption("Developed by Evans Shikutwa")
     st.caption("Synthetic demonstration data")
 
@@ -235,22 +168,10 @@ if missing_columns:
 
 if page == "Overview":
 
-    st.markdown(
-        """
-        <div class="hero">
-            <div class="hero-tag">
-                DATA ANNOTATION & QUALITY ASSURANCE
-            </div>
-            <div class="hero-title">
-                LabelForge AI
-            </div>
-            <div class="hero-description">
-                Explore annotation quality, label distributions
-                and customer-support datasets.
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    lf.banner(
+        'DATA ANNOTATION & QUALITY ASSURANCE',
+        'LabelForge AI',
+        'Explore annotation quality, label distributions and customer-support datasets.',
     )
 
     st.subheader("Dataset overview")
@@ -346,7 +267,7 @@ if page == "Overview":
                 categoryorder="total ascending"
             )
 
-            st.plotly_chart(
+            lf.chart(
                 fig,
                 width="stretch",
             )
@@ -397,7 +318,7 @@ if page == "Overview":
                 font=dict(size=20, color=NAVY),
             )
 
-            st.plotly_chart(
+            lf.chart(
                 fig,
                 width="stretch",
             )
@@ -437,7 +358,7 @@ if page == "Overview":
             yaxis_title=None,
         )
 
-        st.plotly_chart(fig, width="stretch")
+        lf.chart(fig, width="stretch")
 
     st.subheader("Dataset preview")
 
@@ -458,11 +379,7 @@ if page == "Overview":
 
 elif page == "Dataset Explorer":
 
-    st.title("Dataset Explorer")
-
-    st.write(
-        "Search, filter and export annotation records."
-    )
+    lf.banner("DATA EXPLORATION", "Dataset Explorer", "Search, filter and export annotation records.")
 
     search = st.text_input(
         "Search customer messages",
@@ -537,11 +454,7 @@ elif page == "Dataset Explorer":
 
 elif page == "Schema Manager":
 
-    st.title("Schema Manager")
-
-    st.write(
-        "Inspect the annotation fields and permitted labels."
-    )
+    lf.banner("ANNOTATION RULES", "Schema Manager", "Inspect the annotation fields and permitted labels.")
 
     schema_choice = st.selectbox(
         "Select schema",

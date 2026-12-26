@@ -1,0 +1,202 @@
+:root { --ink:#102b41; --tide:#006e68; --edge:#dce6ed; }
+[data-testid="stMainBlockContainer"] {padding-top:4.5rem;padding-bottom:3rem;max-width:1520px}
+[data-testid="stAppViewContainer"] h2,[data-testid="stAppViewContainer"] h3 {
+ color:var(--ink);letter-spacing:-.025em;line-height:1.25}
+[data-testid="stSidebar"] {border-right:1px solid var(--edge)}
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {padding:1.25rem 1rem}
+.lf-word {font:750 1.28rem/1.3 "Segoe UI",sans-serif;letter-spacing:-.045em;color:var(--ink)}
+.lf-word span {color:var(--tide)}
+.lf-small {font:700 .69rem/1.5 "Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#496575}
+[data-testid="stSidebar"] hr {margin:.45rem 0;border-color:var(--edge)}
+[data-testid="stSidebar"] [role="radiogroup"] {gap:4px;width:100%}
+[data-testid="stSidebar"] [role="radiogroup"] label {
+ display:flex;align-items:center;width:100%;padding:.57rem .65rem;gap:10px;
+ border-radius:9px;margin:0;color:#365164;cursor:pointer}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#f0f5f8}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+ background:#def5f0;color:#00635d;box-shadow:inset 3px 0 #00847b}
+[data-testid="stSidebar"] [role="radiogroup"] label:focus-within {outline:2px solid #098980;outline-offset:1px}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {font-weight:650;color:#005e58}
+[data-testid="stSidebar"] [role="radiogroup"] label p {font-size:.91rem;color:#344e61}
+.st-key-lfhero {
+ position:relative;isolation:isolate;overflow:hidden;border-radius:19px;
+ padding:clamp(1.35rem,3vw,2.45rem);margin-bottom:.7rem;
+ background:linear-gradient(112deg,#0b2036 5%,#10394a 66%,#08615e);gap:.4rem!important}
+.st-key-lfhero::after {
+ content:"";position:absolute;z-index:-1;width:16rem;height:16rem;right:4%;top:-5rem;
+ transform:rotate(35deg);border-radius:23%;border:1px solid #87ffdd40;
+ box-shadow:0 0 0 22px #79ffde0d,0 0 0 44px #79ffde0d,0 0 0 66px #79ffde0d;pointer-events:none}
+.st-key-lfhero .lf-small {color:#76ebd4}
+.st-key-lfhero h1 {color:white!important;letter-spacing:-.035em;font-size:clamp(1.65rem,3vw,2.45rem);
+ line-height:1.18;padding:.2rem 0 .35rem}
+.st-key-lfhero p {color:#d5e8ef;max-width:68ch;line-height:1.5}
+[data-testid="stMetric"] {background:white;border:1px solid var(--edge);border-radius:14px;
+ padding:clamp(.75rem,1.5vw,1.35rem);box-shadow:0 3px 9px #172c4306;min-height:7rem}
+[data-testid="stMetricLabel"] p {color:#455f74;font-weight:550;font-size:.88rem;white-space:normal}
+[data-testid="stMetricValue"] {color:var(--ink);font-size:clamp(1.4rem,2.3vw,2rem);font-weight:720;
+ letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+[data-testid="stDataFrame"] {border-radius:10px}
+[data-testid="stButton"] button,[data-testid="stDownloadButton"] button {border-radius:9px;min-height:2.6rem}
+[data-testid="stButton"] button p,[data-testid="stDownloadButton"] button p {font-weight:600}
+[data-testid="stCaptionContainer"] p {color:#516879}
+@media(max-width:760px) {
+ [data-testid="stMainBlockContainer"] {padding:4rem 1rem 2rem}
+ .st-key-lfhero::after {opacity:.35;right:-12rem}
+ [data-testid="stMetric"] {min-height:0;padding:.8rem 1rem}
+ [data-testid="stDownloadButton"] button {width:100%}
+}
+
+/* Phase 15.1 */
+.st-key-lfhero h1 { margin-block:.38rem .5rem!important;line-height:1.2!important }
+.st-key-lfhero p {max-width:78ch;text-wrap:pretty}
+[data-testid="stMain"] hr {margin-block:.65rem!important}
+[data-testid="stMain"] [data-testid="stCaptionContainer"] p {color:#486174!important}
+
+
+/* Phase 15.2 - Sidebar navigation */
+
+[data-testid="stSidebar"] [role="radiogroup"] > * {
+    width: 100%;
+    min-width: 0;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 8px;
+    gap: 8px;
+    border-radius: 10px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label p {
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+@supports (mask: url("")) and selector(label:has(input)) {
+
+    [data-testid="stSidebar"] [role="radiogroup"] label::before {
+        content: "";
+        flex: 0 0 18px;
+        height: 18px;
+        background: currentColor;
+    }
+
+    [data-testid="stSidebar"] [role="radiogroup"]
+    label > div:first-of-type:not(:has(p)),
+    [data-testid="stSidebar"] [role="radiogroup"]
+    label > input[type="radio"] {
+        position: absolute !important;
+        opacity: 0 !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: 0 !important;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    [data-testid="stSidebar"] [role="radiogroup"]
+    label > div:has(p) {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
+
+
+/* Phase 15.3 - Navigation refinement */
+
+[data-testid="stSidebar"]
+[role="radiogroup"]
+label:has(p) > :not(:has(p)):not(p) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label {
+    gap: 12px !important;
+    padding: 11px 10px !important;
+    transition: background-color 0.18s ease;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label:has(input:checked) {
+    background: #DDF5F0 !important;
+    box-shadow: inset 3px 0 #00897B !important;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label:focus-within {
+    outline: 2px solid #0D9488;
+    outline-offset: 2px;
+}
+
+
+
+/* Phase 15.4 - Final navigation correction */
+
+[data-testid="stSidebar"]
+[role="radiogroup"]
+label > div > div:first-child:has(
+    + [data-testid="stMarkdownContainer"]
+) {
+    display: none !important;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"]
+label .st-emotion-cache-mob373 {
+    display: none !important;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"]
+label > div:has(
+    [data-testid="stMarkdownContainer"]
+) {
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label {
+    gap: 10px !important;
+    padding: 10px 9px !important;
+    width: 100% !important;
+    min-height: 42px;
+    border-radius: 9px;
+    box-sizing: border-box;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label p {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label:hover {
+    background-color: #EAF4F5 !important;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label:has(input:checked) {
+    background-color: #DDF5F0 !important;
+    box-shadow: inset 3px 0 #00897B !important;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label:focus-within {
+    outline: 2px solid #00897B;
+    outline-offset: 2px;
+}
+

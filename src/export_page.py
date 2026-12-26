@@ -2,6 +2,7 @@
 
 import pandas as pd
 import streamlit as st
+from src import lf_brand as lf
 
 from src.export_utils import (
     DATASETS, EXPANDED,
@@ -32,22 +33,10 @@ def render_export_page():
 
     # HEADER
 
-    st.markdown(
-        """
-        <div class="hero">
-            <div class="hero-tag">
-                REPORTING & DATA DELIVERY
-            </div>
-            <div class="hero-title">
-                Export Center
-            </div>
-            <div class="hero-description">
-                Download annotation datasets, evaluation reports,
-                quality summaries and finalized review decisions.
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    lf.banner(
+        'REPORTING & DATA DELIVERY',
+        'Export Center',
+        'Download annotation datasets, evaluation reports, quality summaries and finalized review decisions.',
     )
 
     collection = st.selectbox(
