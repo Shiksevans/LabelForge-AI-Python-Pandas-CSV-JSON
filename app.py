@@ -120,6 +120,7 @@ with st.sidebar:
             "Reviewer Agreement",
             "Reference Evaluation",
             "Adjudication Workspace",
+            "Export Center",
         ],
         label_visibility="collapsed",
     )
@@ -145,6 +146,15 @@ with st.sidebar:
     st.caption("LabelForge AI")
     st.caption("Developed by Evans Shikutwa")
     st.caption("Synthetic demonstration data")
+
+# CENTRALIZED EXPORT CENTER
+
+if page == "Export Center":
+    from src.export_page import render_export_page
+
+    render_export_page()
+    st.stop()
+
 
 # INTERACTIVE ADJUDICATION WORKSPACE
 
