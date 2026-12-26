@@ -45,14 +45,25 @@ DATASETS = {
 
 # LOAD DATASETS
 
-def load_export_dataset(dataset_name):
+EXPANDED = {
+    "Reference Dataset": "expanded/reference_dataset.csv",
+    "Adjudicated Dataset": "expanded/adjudicated_dataset.csv",
+    "Simulated Reviewer A": "expanded/reviewer_a.csv",
+    "Simulated Reviewer B": "expanded/reviewer_b.csv",
+    "Unlabeled Source": "expanded/unlabeled_source.csv",
+    "Simulated Decision Log": "expanded/adjudication_log.csv",
+}
 
-    if dataset_name not in DATASETS:
+
+def load_export_dataset(dataset_name, expanded=False):
+    choices = EXPANDED if expanded else DATASETS
+
+    if dataset_name not in choices:
         raise ValueError(
             f"Unknown dataset: {dataset_name}"
         )
 
-    path = DATA_DIR / DATASETS[dataset_name]
+    path = DATA_DIR / choices[dataset_name]
 
     if not path.exists():
         raise FileNotFoundError(
@@ -250,27 +261,41 @@ def generate_quality_export(df, schema=None):
 
 # GENERATE DEMONSTRATION REPORTS
 
-def generate_demo_reports():
+def generate_demo_reports(expanded=False):
+    from src.agreement_utils import run_agreement_analysis
+    from src.reference_utils import run_reference_analysis
 
-    reference = load_export_dataset(
-        "Reference Dataset"
-    )
+    def load(name):
+        return load_export_dataset(name, expanded=expanded)
 
-    adjudicated = load_export_dataset(
-        "Adjudicated Dataset"
-    )
-
-    reviewer_a = load_export_dataset(
-        "Simulated Reviewer A"
-    )
-
-    reviewer_b = load_export_dataset(
-        "Simulated Reviewer B"
-    )
-
-    agreement = run_demo_analysis()
-
-    evaluation = run_reference_demo()
+    reference = load("Reference Dataset")
+    adjudicated = load("Adjudicated Dataset")
+    reviewer_a = load("Simulated Reviewer A")
+    reviewer_b = load("Simulated Reviewer B")
+    extras = {}
+    if expanded:
+        source = load("Unlabeled Source")
+        decisions = load("Simulated Decision Log")
+        agreement = run_agreement_analysis(source, reviewer_a, reviewer_b)
+        evaluation = run_reference_analysis(
+            adjudicated, reference,
+            scenario="Expanded synthetic adjudication restores the reference labels by design.",
+        )
+        if any(r["summary"]["status"] != "COMPLETE" for r in (agreement, evaluation)):
+            raise ValueError("Expanded comparison is incomplete.")
+        keys = ["record_id", "field", "annotator_a_label", "annotator_b_label"]
+        def pairs(df):
+            return sorted(df[keys].itertuples(index=False, name=None))
+        if pairs(decisions) != pairs(agreement["disagreements"]):
+            raise ValueError("Decision log does not match reviewer disagreements.")
+        final = adjudicated.set_index("record_id")
+        for row in decisions.itertuples():
+            if row.adjudication_status != "resolved" or final.at[row.record_id, row.field] != row.adjudicated_label:
+                raise ValueError("Decision log does not match the final dataset.")
+        extras = {"source": source, "decisions": decisions}
+    else:
+        agreement = run_demo_analysis()
+        evaluation = run_reference_demo()
 
     quality = generate_quality_export(
         adjudicated
@@ -293,7 +318,7 @@ def generate_demo_reports():
         ],
         "Value": [
             "LabelForge AI",
-            "Synthetic demonstration",
+            "Expanded synthetic demonstration" if expanded else "Synthetic demonstration",
             len(reference),
             len(adjudicated),
             agreement["summary"]["agreement_rate"],
@@ -307,7 +332,12 @@ def generate_demo_reports():
         ],
     })
 
+    if expanded:
+        summary.loc[len(summary)] = ["Method", "Simulated decisions restore reference labels by design."]
+        quality["dataset"] = "Expanded synthetic adjudicated dataset"
+
     return {
+        **extras,
         "summary": summary,
         "reference": reference,
         "adjudicated": adjudicated,
@@ -358,16 +388,21 @@ def generate_project_workbook(reports):
             reports["evaluation"]["confusion"],
     }
 
+    if "decisions" in reports:
+        sheets["Unlabeled Source"] = reports["source"]
+        sheets["Simulated Decisions"] = reports["decisions"]
     return create_excel_workbook(sheets)
 
 
 # COMPLETE ZIP REPORT
 
-def generate_project_archive(reports):
+def generate_project_archive(reports, workbook=None):
 
     buffer = BytesIO()
 
-    workbook = generate_project_workbook(reports)
+    if workbook is None:
+        workbook = generate_project_workbook(reports)
+    expanded = "decisions" in reports
 
     with zipfile.ZipFile(
         buffer,
@@ -420,6 +455,13 @@ def generate_project_archive(reports):
             dataframe_to_csv(reports["summary"]),
         )
 
+        if expanded:
+            archive.writestr("datasets/unlabeled_source.csv", dataframe_to_csv(reports["source"]))
+            archive.writestr("reports/adjudication_log.csv", dataframe_to_csv(reports["decisions"]))
+            archive.writestr("reports/executive_summary.json", dictionary_to_json(
+                dict(zip(reports["summary"]["Metric"], reports["summary"]["Value"]))
+            ))
+
         archive.writestr(
             "README.txt",
             (
@@ -428,7 +470,11 @@ def generate_project_archive(reports):
                 "Reviewer annotations are simulated.\n"
                 "Reference agreement does not establish "
                 "objective accuracy.\n"
-                "The workbook contains 11 worksheets.\n"
+                + ("Expanded version. The workbook contains 13 worksheets.\n"
+                   "Simulated decisions restore the reference by design.\n"
+                   "Reviewer disagreements show the queue before resolution.\n"
+                   if expanded else "The workbook contains 11 worksheets.\n")
+                +
                 "The reports demonstrate annotation "
                 "and quality assurance workflows.\n"
             ),

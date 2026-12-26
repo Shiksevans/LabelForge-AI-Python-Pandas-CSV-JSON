@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from src.export_utils import (
-    DATASETS,
+    DATASETS, EXPANDED,
     load_export_dataset,
     dataframe_to_csv,
     dataframe_to_excel,
@@ -50,13 +50,21 @@ def render_export_page():
         unsafe_allow_html=True,
     )
 
-    # LOAD DEMONSTRATION REPORTS
+    collection = st.selectbox(
+        "Report collection", ["Original (60 records)", "Expanded (1,000 records)"],
+        key="export_collection",
+    )
+    expanded = collection.startswith("Expanded")
+    st.caption("The collection applies to bundled reports. Active Workspace uses your current review session.")
+    if expanded:
+        st.info("These simulated decisions restore the reference labels by design. "
+                "Reviewer agreement measures the differences before resolution.")
 
     try:
 
         with st.spinner("Preparing demonstration reports..."):
 
-            reports = generate_demo_reports()
+            reports = generate_demo_reports(expanded=expanded)
 
     except Exception as error:
 
@@ -84,7 +92,7 @@ def render_export_page():
 
     col1.metric(
         "Available Datasets",
-        len(DATASETS),
+        len(EXPANDED if expanded else DATASETS),
     )
 
     col2.metric(
@@ -128,7 +136,7 @@ def render_export_page():
 
     elif section == "Individual Datasets":
 
-        render_dataset_exports()
+        render_dataset_exports(expanded)
 
     elif section == "Evaluation Reports":
 
@@ -148,6 +156,12 @@ def render_export_page():
 # COMPLETE PROJECT REPORTS
 
 def render_complete_reports(reports):
+    expanded = "decisions" in reports
+    prefix = "expanded_" if expanded else ""
+    sheet_count = 13 if expanded else 11
+    file_count = 13 if expanded else 10
+    if expanded:
+        st.caption("Includes the unlabeled source and all 300 simulated decisions.")
 
     st.subheader("Complete demonstration reports")
 
@@ -166,7 +180,7 @@ def render_complete_reports(reports):
 
             st.write(
                 "A professionally formatted workbook "
-                "containing 11 organized worksheets."
+                f"containing {sheet_count} organized worksheets."
             )
 
             st.markdown(
@@ -184,13 +198,13 @@ def render_complete_reports(reports):
             excel = generate_project_workbook(reports)
 
             st.caption(
-                f"11 worksheets | {len(excel) / 1024:.1f} KB"
+                f"{sheet_count} worksheets | {len(excel) / 1024:.1f} KB"
             )
 
             st.download_button(
                 "Download Excel Workbook",
                 data=excel,
-                file_name="LabelForge_AI_Report.xlsx",
+                file_name=prefix + "LabelForge_AI_Report.xlsx",
                 mime=EXCEL_MIME,
                 type="primary",
                 key="complete_excel",
@@ -219,16 +233,16 @@ def render_complete_reports(reports):
                 """
             )
 
-            archive = generate_project_archive(reports)
+            archive = generate_project_archive(reports, workbook=excel)
 
             st.caption(
-                f"10 files | {len(archive) / 1024:.1f} KB"
+                f"{file_count} files | {len(archive) / 1024:.1f} KB"
             )
 
             st.download_button(
                 "Download Complete ZIP",
                 data=archive,
-                file_name="LabelForge_AI_Complete.zip",
+                file_name=prefix + "LabelForge_AI_Complete.zip",
                 mime="application/zip",
                 type="primary",
                 key="complete_zip",
@@ -251,7 +265,7 @@ def render_complete_reports(reports):
     st.download_button(
         "Download Executive Summary CSV",
         data=dataframe_to_csv(summary),
-        file_name="executive_summary.csv",
+        file_name=prefix + "executive_summary.csv",
         mime="text/csv",
         key="executive_summary_csv",
     )
@@ -259,19 +273,20 @@ def render_complete_reports(reports):
 
 # INDIVIDUAL DATASET EXPORTS
 
-def render_dataset_exports():
+def render_dataset_exports(expanded=False):
+    prefix = "expanded_" if expanded else ""
 
     st.subheader("Individual dataset downloads")
 
     selected = st.selectbox(
         "Choose dataset",
-        list(DATASETS.keys()),
-        key="individual_export_dataset",
+        list(EXPANDED if expanded else DATASETS),
+        key=prefix + "individual_export_dataset",
     )
 
     try:
 
-        df = load_export_dataset(selected)
+        df = load_export_dataset(selected, expanded=expanded)
 
     except Exception as error:
 
@@ -292,7 +307,7 @@ def render_dataset_exports():
 
     col3.metric(
         "Export Formats",
-        2,
+        3,
     )
 
     st.markdown("")
@@ -311,7 +326,7 @@ def render_dataset_exports():
     )
 
     filename = (
-        selected.lower()
+        prefix + selected.lower()
         .replace(" ", "_")
     )
 
@@ -340,9 +355,16 @@ def render_dataset_exports():
         )
 
 
+    st.download_button(
+        "Download JSON", data=dictionary_to_json(df.to_dict(orient="records")),
+        file_name=f"{filename}.json", mime="application/json", key="individual_json",
+    )
+
+
 # EVALUATION REPORT DOWNLOADS
 
 def render_evaluation_exports(reports):
+    prefix = "expanded_" if "decisions" in reports else ""
 
     st.subheader("Evaluation and quality reports")
 
@@ -386,7 +408,7 @@ def render_evaluation_exports(reports):
             st.download_button(
                 "Download Agreement ZIP",
                 data=agreement["archive"],
-                file_name="reviewer_agreement.zip",
+                file_name=prefix + "reviewer_agreement.zip",
                 mime="application/zip",
                 type="primary",
                 key="agreement_export_zip",
@@ -397,7 +419,7 @@ def render_evaluation_exports(reports):
                 data=dataframe_to_csv(
                     agreement["metrics"]
                 ),
-                file_name="agreement_metrics.csv",
+                file_name=prefix + "agreement_metrics.csv",
                 mime="text/csv",
                 key="agreement_export_csv",
             )
@@ -435,7 +457,7 @@ def render_evaluation_exports(reports):
             st.download_button(
                 "Download Evaluation ZIP",
                 data=evaluation["archive"],
-                file_name="reference_evaluation.zip",
+                file_name=prefix + "reference_evaluation.zip",
                 mime="application/zip",
                 type="primary",
                 key="reference_export_zip",
@@ -446,7 +468,7 @@ def render_evaluation_exports(reports):
                 data=dataframe_to_csv(
                     evaluation["metrics"]
                 ),
-                file_name="reference_metrics.csv",
+                file_name=prefix + "reference_metrics.csv",
                 mime="text/csv",
                 key="reference_export_csv",
             )
@@ -483,7 +505,7 @@ def render_evaluation_exports(reports):
     st.download_button(
         "Download Quality Report JSON",
         data=dictionary_to_json(quality),
-        file_name="quality_report.json",
+        file_name=prefix + "quality_report.json",
         mime="application/json",
         type="primary",
         key="quality_export_json",
