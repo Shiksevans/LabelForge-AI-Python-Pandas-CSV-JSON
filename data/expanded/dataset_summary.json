@@ -1,0 +1,33 @@
+{
+  "agreement_percent": 92.5,
+  "disagreements": 300,
+  "distributions": {
+    "intent": {
+      "account_access": 200,
+      "billing": 240,
+      "product_feedback": 150,
+      "shipping": 190,
+      "technical_support": 220
+    },
+    "review_required": {
+      "human_review": 306,
+      "no_review": 694
+    },
+    "sentiment": {
+      "mixed": 174,
+      "negative": 332,
+      "neutral": 338,
+      "positive": 156
+    },
+    "urgency": {
+      "high": 263,
+      "low": 393,
+      "medium": 344
+    }
+  },
+  "handbook": "1.0",
+  "labels": 4000,
+  "method": "Synthetic templates with controlled label changes. No independent reviewers. Final labels restore the reference by design. Decision date is a fixed fixture.",
+  "records": 1000,
+  "seed": 6901
+}

@@ -134,6 +134,10 @@ with st.sidebar:
         "Adjudicated Dataset": "adjudicated_dataset.csv",
         "Simulated Reviewer A": "simulated_annotator_a.csv",
         "Simulated Reviewer B": "simulated_annotator_b.csv",
+        "Expanded Reference Dataset": "expanded/reference_dataset.csv",
+        "Expanded Adjudicated Dataset": "expanded/adjudicated_dataset.csv",
+        "Expanded Reviewer A": "expanded/reviewer_a.csv",
+        "Expanded Reviewer B": "expanded/reviewer_b.csv",
     }
 
     selected_dataset = st.selectbox(

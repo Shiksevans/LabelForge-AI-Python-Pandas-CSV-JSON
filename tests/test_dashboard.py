@@ -78,5 +78,97 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(self.app.metric[0].value, "60")
 
 
+
+    def select_expanded_dataset(self, name):
+        selector = next(
+            item for item in self.app.selectbox
+            if item.label == "Active dataset"
+        )
+
+        selector.select(name).run()
+
+        self.assertFalse(self.app.exception)
+        self.assertFalse(self.app.error)
+
+        return {
+            metric.label: str(metric.value).replace(",", "")
+            for metric in self.app.metric
+        }
+
+    def test_expanded_reference_dataset(self):
+        metrics = self.select_expanded_dataset(
+            "Expanded Reference Dataset"
+        )
+
+        self.assertEqual(metrics["Total Records"], "1000")
+        self.assertEqual(metrics["Annotation Fields"], "4")
+        self.assertEqual(metrics["Label Validity"], "100.0%")
+        self.assertEqual(metrics["Human Review"], "306")
+
+    def test_expanded_adjudicated_dataset(self):
+        metrics = self.select_expanded_dataset(
+            "Expanded Adjudicated Dataset"
+        )
+
+        self.assertEqual(metrics["Total Records"], "1000")
+        self.assertEqual(metrics["Annotation Fields"], "4")
+        self.assertEqual(metrics["Label Validity"], "100.0%")
+
+    def test_expanded_reviewer_a(self):
+        metrics = self.select_expanded_dataset(
+            "Expanded Reviewer A"
+        )
+
+        self.assertEqual(metrics["Total Records"], "1000")
+        self.assertEqual(metrics["Annotation Fields"], "4")
+
+    def test_expanded_reviewer_b(self):
+        metrics = self.select_expanded_dataset(
+            "Expanded Reviewer B"
+        )
+
+        self.assertEqual(metrics["Total Records"], "1000")
+        self.assertEqual(metrics["Annotation Fields"], "4")
+
+    def test_expanded_dataset_explorer(self):
+        self.select_expanded_dataset(
+            "Expanded Reference Dataset"
+        )
+
+        self.app.radio[0].set_value(
+            "Dataset Explorer"
+        ).run()
+
+        self.assertFalse(self.app.exception)
+        self.assertFalse(self.app.error)
+
+        self.assertEqual(
+            self.app.title[0].value,
+            "Dataset Explorer",
+        )
+
+        selector = next(
+            item for item in self.app.selectbox
+            if item.label == "Active dataset"
+        )
+
+        self.assertEqual(
+            selector.value,
+            "Expanded Reference Dataset",
+        )
+
+    def test_return_to_original_dataset(self):
+        self.select_expanded_dataset(
+            "Expanded Reference Dataset"
+        )
+
+        metrics = self.select_expanded_dataset(
+            "Reference Dataset"
+        )
+
+        self.assertEqual(metrics["Total Records"], "60")
+        self.assertEqual(metrics["Human Review"], "25")
+
+
 if __name__ == "__main__":
     unittest.main()

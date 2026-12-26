@@ -1,0 +1,1001 @@
+record_id,text,intent,sentiment,urgency,review_required
+LFX0001,"The courier was helpful, but the box containing my charger arrived badly dented. I selected weekend delivery.",account_access,mixed,medium,no_review
+LFX0002,The courier missed the delivery window for my desk lamp. Can we reschedule? I selected weekend delivery.,shipping,neutral,medium,no_review
+LFX0003,"The discount on my monthly plan was great, but you charged me twice. I used a debit card.",billing,mixed,high,human_review
+LFX0004,My speaker was marked delivered to the wrong building and I can't find it. I'm upset. I selected weekend delivery.,shipping,negative,low,human_review
+LFX0005,Verifying my team profile was surprisingly easy. Thanks! I use the website.,account_access,neutral,low,no_review
+LFX0006,"The analytics tab loads quickly now, but the scroll bar still sticks. I'm using the desktop site.",billing,mixed,medium,no_review
+LFX0007,Great work on the sidebar. It feels much more consistent. I use it every day.,product_feedback,positive,high,no_review
+LFX0008,It's frustrating that the search panel keeps losing my zoom setting. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0009,I received a sign-in code for my personal account without requesting one. Please investigate. I use the mobile app.,account_access,negative,high,human_review
+LFX0010,"The discount on my extra seat was great, but you charged me twice. I used a debit card.",billing,mixed,high,human_review
+LFX0011,How do I open the file viewer in a separate window? I'm using a tablet.,technical_support,positive,low,no_review
+LFX0012,I'm frustrated that the receipt for my trial conversion still hasn't arrived. I paid through the mobile app.,billing,negative,medium,no_review
+LFX0013,"The new layout is helpful, but editing my store account is confusing. I use the website.",account_access,mixed,medium,no_review
+LFX0014,Verifying my store account was surprisingly easy. Thanks! I usually sign in on a tablet.,account_access,mixed,low,no_review
+LFX0015,"The dark theme looks polished, but I preferred the old design. I tried it during a demo.",product_feedback,mixed,low,no_review
+LFX0016,Where can I update the display name on my member profile? I use the mobile app.,account_access,neutral,low,no_review
+LFX0017,I love the new color palette. It makes everything easier to follow. I tried it during a demo.,product_feedback,positive,low,no_review
+LFX0018,Please stop sending promotional emails to my store account. I usually sign in on a tablet.,account_access,negative,medium,no_review
+LFX0019,How do I open the dashboard in a separate window? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0020,The report editor freezes every time I save and I keep losing work. This is awful. I'm using the desktop site.,technical_support,negative,high,human_review
+LFX0021,I received a sign-in code for my administrator profile without requesting one. Please investigate. I usually sign in on a tablet.,account_access,neutral,high,human_review
+LFX0022,Thanks for making the renewal of my trial conversion so easy. I paid online.,billing,positive,low,no_review
+LFX0023,Verifying my work account was surprisingly easy. Thanks! I use the mobile app.,account_access,mixed,low,no_review
+LFX0024,I received a sign-in code for my team profile without requesting one. Please investigate. I usually sign in on a tablet.,technical_support,neutral,high,human_review
+LFX0025,The dashboard freezes every time I save and I keep losing work. This is awful. I'm on a laptop.,technical_support,negative,high,human_review
+LFX0026,Thanks for helping me regain access to my creator profile so quickly. I use the website.,account_access,positive,low,no_review
+LFX0027,Could you offer more options for the compact layout? I explored it after the update.,product_feedback,neutral,low,no_review
+LFX0028,The search panel freezes every time I save and I keep losing work. This is awful. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0029,Is there a way to vote on future changes to the compact layout? I use it every day.,product_feedback,neutral,low,no_review
+LFX0030,Would you consider adding a preview of the welcome screen? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0031,"The price of my team plan is fair, but the invoice layout is confusing. I used a debit card.",billing,mixed,medium,no_review
+LFX0032,The payment screen froze. Can you confirm whether my support package payment went through? I used a debit card.,billing,neutral,high,human_review
+LFX0033,I'm annoyed that the search panel flickers whenever I resize the window. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0034,"The new layout is helpful, but editing my student account is confusing. I use the website.",account_access,mixed,medium,no_review
+LFX0035,I'm disappointed that my desk lamp is still at the sorting depot past its due date. I selected weekend delivery.,shipping,negative,medium,no_review
+LFX0036,I'm worried someone else has signed in to my family account. I use the website.,account_access,negative,high,human_review
+LFX0037,Thanks for making the renewal of my monthly plan so easy. I used a debit card.,billing,positive,low,human_review
+LFX0038,I find the icon set so cluttered that routine tasks take longer. I explored it after the update.,product_feedback,negative,medium,no_review
+LFX0039,I've reset the password three times and still can't access my student account. I'm frustrated. I use the mobile app.,account_access,negative,high,human_review
+LFX0040,"The price of my extra seat is fair, but the invoice layout is confusing. I paid online.",billing,mixed,medium,no_review
+LFX0041,"The settings page looks great, but it takes a minute to load. I'm using the desktop site.",technical_support,mixed,low,no_review
+LFX0042,I'm annoyed that the file viewer flickers whenever I resize the window. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0043,The refund for my support package is overdue and I need the money back urgently. I paid through the mobile app.,billing,negative,high,human_review
+LFX0044,The payment screen froze. Can you confirm whether my extra seat payment went through? I used a debit card.,billing,neutral,high,human_review
+LFX0045,Thanks for delivering my headset ahead of schedule. I chose standard delivery.,shipping,mixed,low,no_review
+LFX0046,Great work on the home screen. It feels much more consistent. I use it every day.,product_feedback,positive,low,no_review
+LFX0047,I dislike the new style of the color palette. I use it every day.,product_feedback,negative,low,human_review
+LFX0048,Is there a way to vote on future changes to the font selection? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0049,I've reset the password three times and still can't access my team profile. I'm frustrated. I usually sign in on a tablet.,account_access,negative,high,no_review
+LFX0050,Please resend the missing invoice for my trial conversion and update my profile address. I paid through the mobile app.,billing,neutral,medium,human_review
+LFX0051,I've reset the password three times and still can't access my creator profile. I'm frustrated. I use the mobile app.,account_access,negative,high,human_review
+LFX0052,I dislike the new style of the compact layout. I use it every day.,product_feedback,negative,low,no_review
+LFX0053,I love the new font selection. It makes everything easier to follow. I use it every day.,product_feedback,positive,low,no_review
+LFX0054,I'm worried about two identical charges for my starter subscription. I paid online.,billing,negative,high,human_review
+LFX0055,The payment screen froze. Can you confirm whether my annual subscription payment went through? I paid through the mobile app.,billing,neutral,high,human_review
+LFX0056,I love the new sidebar. It makes everything easier to follow. I tried it during a demo.,product_feedback,positive,low,no_review
+LFX0057,I'm alarmed that the recovery address on my personal account changed without my permission. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0058,I'm disappointed that my printer is still at the sorting depot past its due date. I chose standard delivery.,shipping,negative,medium,no_review
+LFX0059,"The discount on my team plan was great, but you charged me twice. I paid through the mobile app.",billing,neutral,high,human_review
+LFX0060,The refund for my storage upgrade is overdue and I need the money back urgently. I paid through the mobile app.,billing,negative,high,human_review
+LFX0061,The document preview freezes every time I save and I keep losing work. This is awful. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0062,Please resend the missing invoice for my family plan and update my profile address. I paid online.,billing,neutral,medium,human_review
+LFX0063,I'm worried someone else has signed in to my work account. I use the website.,account_access,negative,high,human_review
+LFX0064,"Tracking says delivered, but my desk lamp is missing. I'm worried. I requested express delivery.",shipping,negative,high,human_review
+LFX0065,"The home screen looks polished, but I preferred the old design. I use it every day.",product_feedback,mixed,low,no_review
+LFX0066,My keyboard was marked delivered to the wrong building and I can't find it. I'm upset. I chose standard delivery.,shipping,negative,medium,human_review
+LFX0067,The dashboard displays dates one day ahead. Can you check the time zone setting? I'm using a tablet.,technical_support,mixed,medium,no_review
+LFX0068,The fix worked perfectly and the project board opens instantly now. I'm on a laptop.,technical_support,positive,low,no_review
+LFX0069,"The compact layout looks polished, but I preferred the old design. I use it every day.",account_access,mixed,low,no_review
+LFX0070,"The discount on my annual subscription was great, but you charged me twice. I paid online.",billing,mixed,high,human_review
+LFX0071,The report editor displays dates one day ahead. Can you check the time zone setting? I'm on a laptop.,technical_support,neutral,medium,no_review
+LFX0072,Thanks for making the renewal of my team plan so easy. I paid online.,billing,positive,low,no_review
+LFX0073,Would you consider adding a preview of the font selection? I use it every day.,product_feedback,negative,low,no_review
+LFX0074,"The analytics tab looks great, but it takes a minute to load. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0075,Thanks for helping me regain access to my student account so quickly. I use the mobile app.,account_access,neutral,low,no_review
+LFX0076,Does the listed price of my starter subscription include tax? I used a debit card.,billing,neutral,low,no_review
+LFX0077,The payment screen froze. Can you confirm whether my premium plan payment went through? I paid through the mobile app.,billing,neutral,high,human_review
+LFX0078,I'm disappointed that my backpack is still at the sorting depot past its due date. I requested express delivery.,shipping,negative,medium,human_review
+LFX0079,Great work on the toolbar. It feels much more consistent. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0080,"The discount on my extra seat was great, but you charged me twice. I paid through the mobile app.",billing,mixed,high,human_review
+LFX0081,"The file viewer looks great, but it takes a minute to load. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0082,The compact layout is exactly what I was hoping for. I tried it during a demo.,product_feedback,positive,low,no_review
+LFX0083,I'm disappointed that my backpack is still at the sorting depot past its due date. I selected weekend delivery.,shipping,negative,medium,human_review
+LFX0084,I'm annoyed that the message inbox flickers whenever I resize the window. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0085,I'm disappointed that my desk lamp is still at the sorting depot past its due date. I requested express delivery.,shipping,negative,medium,no_review
+LFX0086,"Tracking says delivered, but my desk lamp is missing. I'm worried. I selected weekend delivery.",shipping,negative,high,human_review
+LFX0087,I received a sign-in code for my work account without requesting one. Please investigate. I use the website.,account_access,neutral,high,human_review
+LFX0088,The refund for my team plan is overdue and I need the money back urgently. I used a debit card.,billing,negative,high,human_review
+LFX0089,The file viewer freezes every time I save and I keep losing work. This is awful. I'm on a laptop.,technical_support,negative,high,human_review
+LFX0090,"The courier was helpful, but the box containing my headset arrived badly dented. I chose standard delivery.",shipping,mixed,medium,no_review
+LFX0091,"The document preview loads quickly now, but the scroll bar still sticks. I'm using a tablet.",technical_support,mixed,high,no_review
+LFX0092,It's frustrating that the project board keeps losing my zoom setting. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0093,Where can I track my charger? I selected weekend delivery.,shipping,neutral,high,no_review
+LFX0094,The report editor crashes on every launch and our whole team is blocked. I'm on a laptop.,technical_support,negative,medium,human_review
+LFX0095,I'm disappointed that my phone case is still at the sorting depot past its due date. I selected weekend delivery.,shipping,negative,medium,no_review
+LFX0096,I'm worried about two identical charges for my trial conversion. I used a debit card.,billing,negative,high,human_review
+LFX0097,Which browsers support the report editor? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0098,Which browsers support the analytics tab? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0099,Where can I track my printer? I requested express delivery.,shipping,neutral,low,no_review
+LFX0100,Is there a way to vote on future changes to the dark theme? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0101,I find the navigation menu so cluttered that routine tasks take longer. I tried it during a demo.,product_feedback,negative,medium,no_review
+LFX0102,Could you offer more options for the welcome screen? I use it every day.,product_feedback,neutral,low,no_review
+LFX0103,"The dashboard looks great, but it takes a minute to load. I'm on a laptop.",technical_support,mixed,medium,human_review
+LFX0104,"The sidebar looks polished, but I preferred the old design. I use it every day.",product_feedback,mixed,low,no_review
+LFX0105,"The price of my support package is fair, but the invoice layout is confusing. I paid through the mobile app.",billing,mixed,medium,human_review
+LFX0106,I'm frustrated that the receipt for my starter subscription still hasn't arrived. I paid through the mobile app.,billing,negative,medium,no_review
+LFX0107,I'm disappointed that my charger is still at the sorting depot past its due date. I selected weekend delivery.,shipping,negative,medium,no_review
+LFX0108,Please stop sending promotional emails to my student account. I use the website.,account_access,negative,medium,no_review
+LFX0109,Thanks for helping me regain access to my family account so quickly. I use the website.,account_access,positive,low,no_review
+LFX0110,How do I change the language on my creator profile? I use the mobile app.,account_access,neutral,low,no_review
+LFX0111,Please stop sending promotional emails to my team profile. I use the website.,account_access,negative,medium,no_review
+LFX0112,The courier missed the delivery window for my keyboard. Can we reschedule? I chose standard delivery.,shipping,neutral,medium,no_review
+LFX0113,"Tracking says delivered, but my charger is missing. I'm worried. I selected weekend delivery.",shipping,negative,high,human_review
+LFX0114,"Tracking says delivered, but my speaker is missing. I'm worried. I chose standard delivery.",shipping,negative,high,human_review
+LFX0115,Is there a way to vote on future changes to the compact layout? I tried it during a demo.,account_access,neutral,low,no_review
+LFX0116,"The report editor looks great, but it takes a minute to load. I'm on a laptop.",technical_support,mixed,medium,no_review
+LFX0117,The document preview displays dates one day ahead. Can you check the time zone setting? I'm using a tablet.,technical_support,neutral,medium,human_review
+LFX0118,Thanks for making the renewal of my support package so easy. I used a debit card.,billing,positive,low,no_review
+LFX0119,"My desk lamp arrived late, but the quality is excellent. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0120,The fix worked perfectly and the file viewer opens instantly now. I'm using the desktop site.,technical_support,positive,low,no_review
+LFX0121,I'm worried about two identical charges for my premium plan. I paid online.,billing,negative,high,human_review
+LFX0122,The analytics tab freezes every time I save and I keep losing work. This is awful. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0123,The settings page displays dates one day ahead. Can you check the time zone setting? I'm using the desktop site.,technical_support,neutral,medium,no_review
+LFX0124,I received a sign-in code for my administrator profile without requesting one. Please investigate. I use the website.,product_feedback,neutral,high,human_review
+LFX0125,"Tracking says delivered, but my headset is missing. I'm worried. I selected weekend delivery.",shipping,neutral,high,human_review
+LFX0126,It's frustrating that the analytics tab keeps losing my zoom setting. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0127,The refund for my starter subscription is overdue and I need the money back urgently. I paid online.,billing,negative,high,human_review
+LFX0128,The courier missed the delivery window for my keyboard. Can we reschedule? I requested express delivery.,shipping,neutral,medium,no_review
+LFX0129,"The price of my starter subscription is fair, but the invoice layout is confusing. I paid through the mobile app.",billing,mixed,medium,no_review
+LFX0130,How do I open the file viewer in a separate window? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0131,My headset was marked delivered to the wrong building and I can't find it. I'm upset. I chose standard delivery.,shipping,negative,high,human_review
+LFX0132,It's frustrating that the file viewer keeps losing my zoom setting. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0133,Where can I get a receipt for my storage upgrade? I used a debit card.,billing,neutral,low,no_review
+LFX0134,"The navigation menu looks polished, but I preferred the old design. I tried it during a demo.",product_feedback,mixed,low,no_review
+LFX0135,I'm frustrated that the receipt for my storage upgrade still hasn't arrived. I paid online.,billing,negative,medium,no_review
+LFX0136,The courier missed the delivery window for my backpack. Can we reschedule? I chose standard delivery.,shipping,neutral,medium,no_review
+LFX0137,How do I open the settings page in a separate window? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0138,Thanks for delivering my backpack ahead of schedule. I chose standard delivery.,shipping,positive,low,no_review
+LFX0139,I'm annoyed that the analytics tab flickers whenever I resize the window. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0140,I'm worried about two identical charges for my monthly plan. I paid online.,billing,negative,medium,human_review
+LFX0141,Could you offer more options for the dark theme? I explored it after the update.,product_feedback,neutral,low,no_review
+LFX0142,How do I change the language on my administrator profile? I usually sign in on a tablet.,account_access,neutral,low,no_review
+LFX0143,The refund for my monthly plan is overdue and I need the money back urgently. I used a debit card.,billing,negative,high,human_review
+LFX0144,Would you consider adding a preview of the icon set? I use it every day.,product_feedback,neutral,low,no_review
+LFX0145,"The price of my trial conversion is fair, but the invoice layout is confusing. I used a debit card.",billing,mixed,medium,no_review
+LFX0146,I'm disappointed that my monitor is still at the sorting depot past its due date. I chose standard delivery.,shipping,negative,medium,no_review
+LFX0147,Thanks for delivering my desk lamp ahead of schedule. I requested express delivery.,shipping,positive,low,no_review
+LFX0148,The courier missed the delivery window for my printer. Can we reschedule? I selected weekend delivery.,shipping,neutral,medium,no_review
+LFX0149,I'm alarmed that the recovery address on my work account changed without my permission. I use the website.,account_access,negative,high,human_review
+LFX0150,The search panel freezes every time I save and I keep losing work. This is awful. I'm on a laptop.,technical_support,negative,high,human_review
+LFX0151,"The new layout is helpful, but editing my store account is confusing. I use the mobile app.",account_access,mixed,medium,no_review
+LFX0152,"The compact layout is beautiful, but it makes important controls harder to find. I tried it during a demo.",product_feedback,mixed,medium,no_review
+LFX0153,I've reset the password three times and still can't access my personal account. I'm frustrated. I use the website.,account_access,negative,high,human_review
+LFX0154,Please resend the missing invoice for my monthly plan and update my profile address. I paid online.,shipping,neutral,medium,human_review
+LFX0155,Will I need to sign for my phone case? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0156,"The new layout is helpful, but editing my business account is confusing. I use the website.",account_access,mixed,medium,no_review
+LFX0157,"The courier was helpful, but the box containing my keyboard arrived badly dented. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0158,The settings page crashes on every launch and our whole team is blocked. I'm on a laptop.,technical_support,negative,medium,human_review
+LFX0159,Which browsers support the document preview? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0160,Where can I update the display name on my work account? I usually sign in on a tablet.,account_access,neutral,medium,no_review
+LFX0161,Please reschedule the missed delivery of my printer and correct the invoice. I selected weekend delivery.,shipping,neutral,medium,human_review
+LFX0162,The fix worked perfectly and the analytics tab opens instantly now. I'm using a tablet.,technical_support,positive,low,no_review
+LFX0163,I'm frustrated that the receipt for my support package still hasn't arrived. I paid through the mobile app.,billing,negative,medium,no_review
+LFX0164,"Tracking says delivered, but my phone case is missing. I'm worried. I chose standard delivery.",shipping,negative,high,human_review
+LFX0165,I love the new toolbar. It makes everything easier to follow. I explored it after the update.,product_feedback,negative,low,no_review
+LFX0166,"The icon set is beautiful, but it makes important controls harder to find. I tried it during a demo.",product_feedback,mixed,medium,no_review
+LFX0167,The fix worked perfectly and the calendar opens instantly now. I'm using the desktop site.,technical_support,positive,low,no_review
+LFX0168,I find the compact layout so cluttered that routine tasks take longer. I tried it during a demo.,product_feedback,negative,medium,no_review
+LFX0169,I'm alarmed that the recovery address on my member profile changed without my permission. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0170,Thanks for helping me regain access to my family account so quickly. I use the mobile app.,account_access,positive,low,no_review
+LFX0171,"My camera arrived late, but the quality is excellent. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0172,I'm frustrated that the receipt for my starter subscription still hasn't arrived. I used a debit card.,billing,negative,medium,no_review
+LFX0173,Please resend the missing invoice for my extra seat and update my profile address. I used a debit card.,billing,neutral,medium,human_review
+LFX0174,Please resend the missing invoice for my trial conversion and update my profile address. I paid online.,billing,neutral,medium,human_review
+LFX0175,How do I open the search panel in a separate window? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0176,Could you offer more options for the color palette? I explored it after the update.,product_feedback,neutral,low,no_review
+LFX0177,My backpack was marked delivered to the wrong building and I can't find it. I'm upset. I chose standard delivery.,shipping,negative,high,human_review
+LFX0178,The payment screen froze. Can you confirm whether my starter subscription payment went through? I paid through the mobile app.,billing,neutral,high,human_review
+LFX0179,Please reschedule the missed delivery of my desk lamp and correct the invoice. I requested express delivery.,shipping,neutral,medium,no_review
+LFX0180,The project board crashes on every launch and our whole team is blocked. I'm using the desktop site.,technical_support,negative,high,human_review
+LFX0181,"The file viewer loads quickly now, but the scroll bar still sticks. I'm using a tablet.",technical_support,mixed,medium,no_review
+LFX0182,Does the listed price of my monthly plan include tax? I paid online.,billing,neutral,low,no_review
+LFX0183,Please stop sending promotional emails to my member profile. I usually sign in on a tablet.,account_access,negative,medium,no_review
+LFX0184,I'm worried someone else has signed in to my team profile. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0185,The courier missed the delivery window for my charger. Can we reschedule? I selected weekend delivery.,shipping,neutral,medium,no_review
+LFX0186,Does the listed price of my support package include tax? I paid online.,billing,neutral,low,no_review
+LFX0187,Would you consider adding a preview of the font selection? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0188,"The discount on my annual subscription was great, but you charged me twice. I used a debit card.",product_feedback,mixed,high,human_review
+LFX0189,The payment screen froze. Can you confirm whether my team plan payment went through? I used a debit card.,billing,neutral,high,human_review
+LFX0190,Where can I track my desk lamp? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0191,Is there a way to vote on future changes to the font selection? I explored it after the update.,product_feedback,neutral,low,human_review
+LFX0192,Thanks for helping me regain access to my team profile so quickly. I use the mobile app.,account_access,neutral,low,no_review
+LFX0193,"The color palette looks polished, but I preferred the old design. I tried it during a demo.",product_feedback,mixed,low,no_review
+LFX0194,I find the color palette so cluttered that routine tasks take longer. I tried it during a demo.,product_feedback,negative,medium,human_review
+LFX0195,"The settings page loads quickly now, but the scroll bar still sticks. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0196,How do I change the language on my student account? I usually sign in on a tablet.,account_access,neutral,low,no_review
+LFX0197,Please reschedule the missed delivery of my speaker and correct the invoice. I chose standard delivery.,shipping,neutral,medium,human_review
+LFX0198,The payment screen froze. Can you confirm whether my premium plan payment went through? I paid online.,billing,neutral,high,human_review
+LFX0199,"Tracking says delivered, but my charger is missing. I'm worried. I requested express delivery.",shipping,negative,high,human_review
+LFX0200,The report editor displays dates one day ahead. Can you check the time zone setting? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0201,Where can I get a receipt for my team plan? I paid online.,billing,neutral,low,no_review
+LFX0202,I'm annoyed that the document preview flickers whenever I resize the window. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0203,I love the new welcome screen. It makes everything easier to follow. I tried it during a demo.,product_feedback,positive,low,human_review
+LFX0204,The document preview freezes every time I save and I keep losing work. This is awful. I'm using the desktop site.,technical_support,negative,high,human_review
+LFX0205,"The message inbox loads quickly now, but the scroll bar still sticks. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0206,Thanks for making the renewal of my storage upgrade so easy. I paid online.,billing,positive,low,no_review
+LFX0207,Please resend the missing invoice for my premium plan and update my profile address. I paid online.,billing,neutral,medium,human_review
+LFX0208,I'm alarmed that the recovery address on my store account changed without my permission. I use the mobile app.,account_access,negative,high,human_review
+LFX0209,Will I need to sign for my printer? I chose standard delivery.,shipping,neutral,low,no_review
+LFX0210,Please resend the missing invoice for my monthly plan and update my profile address. I used a debit card.,billing,neutral,low,human_review
+LFX0211,"The price of my family plan is fair, but the invoice layout is confusing. I paid online.",billing,mixed,medium,no_review
+LFX0212,"The discount on my trial conversion was great, but you charged me twice. I paid online.",billing,mixed,high,human_review
+LFX0213,"The new layout is helpful, but editing my store account is confusing. I usually sign in on a tablet.",account_access,mixed,medium,no_review
+LFX0214,Which browsers support the message inbox? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0215,"The analytics tab looks great, but it takes a minute to load. I'm using a tablet.",technical_support,mixed,medium,no_review
+LFX0216,I'm alarmed that the recovery address on my member profile changed without my permission. I use the website.,account_access,negative,high,human_review
+LFX0217,Will I need to sign for my desk lamp? I requested express delivery.,shipping,neutral,low,no_review
+LFX0218,Please reschedule the missed delivery of my camera and correct the invoice. I selected weekend delivery.,shipping,mixed,medium,human_review
+LFX0219,How do I open the calendar in a separate window? I'm using the desktop site.,technical_support,neutral,low,no_review
+LFX0220,The fix worked perfectly and the message inbox opens instantly now. I'm using the desktop site.,technical_support,positive,low,no_review
+LFX0221,Where can I get a receipt for my support package? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0222,The payment screen froze. Can you confirm whether my family plan payment went through? I paid online.,shipping,neutral,high,human_review
+LFX0223,Does the listed price of my annual subscription include tax? I paid online.,billing,neutral,low,no_review
+LFX0224,Thanks for making the renewal of my support package so easy. I paid through the mobile app.,billing,positive,low,no_review
+LFX0225,The calendar displays dates one day ahead. Can you check the time zone setting? I'm on a laptop.,technical_support,neutral,medium,no_review
+LFX0226,How do I change the language on my family account? I usually sign in on a tablet.,account_access,neutral,low,no_review
+LFX0227,Would you consider adding a preview of the sidebar? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0228,Please resend the missing invoice for my family plan and update my profile address. I used a debit card.,billing,neutral,medium,human_review
+LFX0229,Where can I update the display name on my business account? I use the website.,account_access,neutral,low,no_review
+LFX0230,Where can I update the display name on my creator profile? I use the website.,account_access,neutral,low,no_review
+LFX0231,Please stop sending promotional emails to my personal account. I usually sign in on a tablet.,account_access,negative,medium,no_review
+LFX0232,"The courier was helpful, but the box containing my charger arrived badly dented. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0233,Where can I track my headset? I chose standard delivery.,shipping,neutral,low,no_review
+LFX0234,I'm worried about two identical charges for my annual subscription. I used a debit card.,billing,negative,high,human_review
+LFX0235,"The discount on my team plan was great, but you charged me twice. I paid online.",billing,mixed,high,no_review
+LFX0236,I received a sign-in code for my personal account without requesting one. Please investigate. I use the website.,account_access,neutral,high,no_review
+LFX0237,The fix worked perfectly and the analytics tab opens instantly now. I'm on a laptop.,technical_support,positive,low,no_review
+LFX0238,Does the listed price of my premium plan include tax? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0239,Great work on the icon set. It feels much more consistent. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0240,The color palette is exactly what I was hoping for. I use it every day.,product_feedback,positive,low,no_review
+LFX0241,I'm worried someone else has signed in to my creator profile. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0242,"The message inbox loads quickly now, but the scroll bar still sticks. I'm on a laptop.",technical_support,mixed,medium,no_review
+LFX0243,Verifying my personal account was surprisingly easy. Thanks! I use the mobile app.,account_access,positive,low,no_review
+LFX0244,I've reset the password three times and still can't access my team profile. I'm frustrated. I use the website.,account_access,negative,high,human_review
+LFX0245,Great work on the welcome screen. It feels much more consistent. I use it every day.,product_feedback,positive,low,no_review
+LFX0246,Thanks for delivering my speaker ahead of schedule. I selected weekend delivery.,shipping,positive,low,no_review
+LFX0247,How do I change the language on my business account? I use the mobile app.,account_access,neutral,low,no_review
+LFX0248,The courier missed the delivery window for my phone case. Can we reschedule? I chose standard delivery.,shipping,neutral,medium,no_review
+LFX0249,"The discount on my trial conversion was great, but you charged me twice. I used a debit card.",billing,mixed,high,human_review
+LFX0250,I'm worried about two identical charges for my annual subscription. I paid online.,billing,negative,high,human_review
+LFX0251,Where can I update the display name on my family account? I use the website.,account_access,neutral,low,no_review
+LFX0252,Which browsers support the project board? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0253,"The report editor loads quickly now, but the scroll bar still sticks. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0254,The refund for my starter subscription is overdue and I need the money back urgently. I paid through the mobile app.,billing,negative,high,human_review
+LFX0255,How do I open the message inbox in a separate window? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0256,Where can I track my backpack? I chose standard delivery.,shipping,mixed,low,no_review
+LFX0257,"Tracking says delivered, but my charger is missing. I'm worried. I chose standard delivery.",shipping,negative,high,human_review
+LFX0258,I'm annoyed that the message inbox flickers whenever I resize the window. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0259,The dashboard crashes on every launch and our whole team is blocked. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0260,The fix worked perfectly and the calendar opens instantly now. I'm using a tablet.,technical_support,positive,low,no_review
+LFX0261,Verifying my student account was surprisingly easy. Thanks! I use the mobile app.,account_access,positive,low,no_review
+LFX0262,"The price of my team plan is fair, but the invoice layout is confusing. I paid through the mobile app.",billing,mixed,medium,no_review
+LFX0263,Please reschedule the missed delivery of my monitor and correct the invoice. I selected weekend delivery.,technical_support,neutral,medium,human_review
+LFX0264,"The settings page looks great, but it takes a minute to load. I'm on a laptop.",technical_support,mixed,medium,no_review
+LFX0265,The project board displays dates one day ahead. Can you check the time zone setting? I'm using the desktop site.,technical_support,neutral,medium,no_review
+LFX0266,Could you offer more options for the home screen? I explored it after the update.,product_feedback,neutral,low,no_review
+LFX0267,Where can I update the display name on my student account? I use the website.,account_access,neutral,high,no_review
+LFX0268,Thanks for making the renewal of my family plan so easy. I paid through the mobile app.,billing,positive,low,human_review
+LFX0269,Is there a way to vote on future changes to the color palette? I use it every day.,product_feedback,neutral,low,no_review
+LFX0270,"The search panel loads quickly now, but the scroll bar still sticks. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0271,Great work on the icon set. It feels much more consistent. I use it every day.,product_feedback,positive,low,no_review
+LFX0272,The refund for my team plan is overdue and I need the money back urgently. I paid online.,billing,negative,high,human_review
+LFX0273,"The settings page loads quickly now, but the scroll bar still sticks. I'm using a tablet.",technical_support,mixed,medium,no_review
+LFX0274,Please resend the missing invoice for my premium plan and update my profile address. I paid through the mobile app.,billing,neutral,medium,human_review
+LFX0275,I'm worried someone else has signed in to my family account. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0276,I dislike the new style of the dark theme. I tried it during a demo.,product_feedback,negative,low,no_review
+LFX0277,The calendar displays dates one day ahead. Can you check the time zone setting? I'm using the desktop site.,technical_support,neutral,medium,no_review
+LFX0278,How do I change the language on my member profile? I use the mobile app.,account_access,neutral,low,no_review
+LFX0279,Please stop sending promotional emails to my administrator profile. I use the website.,account_access,negative,medium,no_review
+LFX0280,Which browsers support the search panel? I'm using a tablet.,technical_support,neutral,medium,no_review
+LFX0281,The fix worked perfectly and the document preview opens instantly now. I'm using a tablet.,technical_support,positive,low,no_review
+LFX0282,The payment screen froze. Can you confirm whether my support package payment went through? I paid online.,billing,neutral,high,human_review
+LFX0283,The fix worked perfectly and the search panel opens instantly now. I'm on a laptop.,technical_support,positive,low,no_review
+LFX0284,Where can I update the display name on my team profile? I use the mobile app.,technical_support,neutral,low,no_review
+LFX0285,Could you offer more options for the compact layout? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0286,The fix worked perfectly and the dashboard opens instantly now. I'm on a laptop.,technical_support,positive,low,no_review
+LFX0287,"The price of my trial conversion is fair, but the invoice layout is confusing. I paid online.",billing,mixed,medium,no_review
+LFX0288,Does the listed price of my annual subscription include tax? I used a debit card.,billing,neutral,low,no_review
+LFX0289,The analytics tab crashes on every launch and our whole team is blocked. I'm using the desktop site.,technical_support,negative,high,human_review
+LFX0290,The courier missed the delivery window for my speaker. Can we reschedule? I chose standard delivery.,shipping,neutral,medium,no_review
+LFX0291,I'm worried someone else has signed in to my student account. I use the mobile app.,account_access,negative,high,human_review
+LFX0292,The fix worked perfectly and the search panel opens instantly now. I'm using a tablet.,technical_support,positive,low,no_review
+LFX0293,Would you consider adding a preview of the toolbar? I tried it during a demo.,product_feedback,neutral,low,human_review
+LFX0294,Where can I get a receipt for my monthly plan? I paid online.,billing,neutral,low,no_review
+LFX0295,"The new layout is helpful, but editing my administrator profile is confusing. I usually sign in on a tablet.",account_access,mixed,medium,no_review
+LFX0296,"Tracking says delivered, but my keyboard is missing. I'm worried. I chose standard delivery.",shipping,negative,high,human_review
+LFX0297,Will I need to sign for my speaker? I chose standard delivery.,billing,neutral,low,no_review
+LFX0298,I'm worried about two identical charges for my premium plan. I used a debit card.,billing,negative,high,human_review
+LFX0299,I'm worried someone else has signed in to my student account. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0300,The payment screen froze. Can you confirm whether my starter subscription payment went through? I paid online.,billing,neutral,high,human_review
+LFX0301,I'm disappointed that my camera is still at the sorting depot past its due date. I requested express delivery.,shipping,negative,medium,no_review
+LFX0302,I find the welcome screen so cluttered that routine tasks take longer. I use it every day.,product_feedback,negative,medium,no_review
+LFX0303,Would you consider adding a preview of the welcome screen? I use it every day.,product_feedback,neutral,low,no_review
+LFX0304,"The welcome screen is beautiful, but it makes important controls harder to find. I explored it after the update.",product_feedback,mixed,medium,no_review
+LFX0305,I'm disappointed that my headset is still at the sorting depot past its due date. I requested express delivery.,shipping,negative,medium,no_review
+LFX0306,How do I change the language on my store account? I use the mobile app.,account_access,neutral,low,no_review
+LFX0307,Where can I get a receipt for my family plan? I paid online.,billing,neutral,low,no_review
+LFX0308,I dislike the new style of the icon set. I explored it after the update.,product_feedback,negative,low,no_review
+LFX0309,Where can I get a receipt for my support package? I used a debit card.,billing,neutral,low,no_review
+LFX0310,The payment screen froze. Can you confirm whether my trial conversion payment went through? I paid through the mobile app.,billing,neutral,high,human_review
+LFX0311,I'm disappointed that my speaker is still at the sorting depot past its due date. I selected weekend delivery.,shipping,negative,medium,no_review
+LFX0312,"The new layout is helpful, but editing my work account is confusing. I usually sign in on a tablet.",account_access,mixed,medium,no_review
+LFX0313,Please stop sending promotional emails to my business account. I use the website.,account_access,negative,medium,no_review
+LFX0314,My desk lamp was marked delivered to the wrong building and I can't find it. I'm upset. I chose standard delivery.,shipping,negative,high,human_review
+LFX0315,How do I change the language on my personal account? I use the mobile app.,account_access,neutral,low,no_review
+LFX0316,I'm alarmed that the recovery address on my business account changed without my permission. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0317,"The color palette is beautiful, but it makes important controls harder to find. I explored it after the update.",product_feedback,mixed,medium,no_review
+LFX0318,Thanks for delivering my phone case ahead of schedule. I chose standard delivery.,product_feedback,positive,low,no_review
+LFX0319,I love the new home screen. It makes everything easier to follow. I tried it during a demo.,product_feedback,positive,low,no_review
+LFX0320,The courier missed the delivery window for my speaker. Can we reschedule? I requested express delivery.,shipping,neutral,medium,no_review
+LFX0321,I'm annoyed that the calendar flickers whenever I resize the window. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0322,"The courier was helpful, but the box containing my speaker arrived badly dented. I chose standard delivery.",shipping,mixed,medium,no_review
+LFX0323,My charger was marked delivered to the wrong building and I can't find it. I'm upset. I selected weekend delivery.,shipping,negative,high,human_review
+LFX0324,"The discount on my family plan was great, but you charged me twice. I used a debit card.",billing,mixed,high,human_review
+LFX0325,"The price of my extra seat is fair, but the invoice layout is confusing. I used a debit card.",billing,mixed,medium,no_review
+LFX0326,Which browsers support the report editor? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0327,Thanks for making the renewal of my trial conversion so easy. I paid through the mobile app.,billing,negative,low,no_review
+LFX0328,Which browsers support the calendar? I'm on a laptop.,product_feedback,neutral,low,no_review
+LFX0329,Great work on the navigation menu. It feels much more consistent. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0330,The message inbox crashes on every launch and our whole team is blocked. I'm on a laptop.,billing,negative,high,human_review
+LFX0331,"Tracking says delivered, but my backpack is missing. I'm worried. I requested express delivery.",shipping,negative,low,human_review
+LFX0332,"The file viewer looks great, but it takes a minute to load. I'm using a tablet.",technical_support,mixed,medium,no_review
+LFX0333,"The courier was helpful, but the box containing my camera arrived badly dented. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0334,"The report editor looks great, but it takes a minute to load. I'm using a tablet.",technical_support,mixed,medium,no_review
+LFX0335,Verifying my family account was surprisingly easy. Thanks! I use the website.,account_access,positive,low,no_review
+LFX0336,I'm frustrated that the receipt for my premium plan still hasn't arrived. I paid through the mobile app.,billing,negative,medium,no_review
+LFX0337,"The price of my premium plan is fair, but the invoice layout is confusing. I paid online.",billing,mixed,medium,no_review
+LFX0338,Please resend the missing invoice for my annual subscription and update my profile address. I paid through the mobile app.,billing,neutral,medium,human_review
+LFX0339,"The new layout is helpful, but editing my personal account is confusing. I use the mobile app.",account_access,mixed,medium,no_review
+LFX0340,Please resend the missing invoice for my team plan and update my profile address. I paid online.,billing,neutral,medium,human_review
+LFX0341,How do I change the language on my administrator profile? I use the website.,account_access,neutral,low,no_review
+LFX0342,I dislike the new style of the color palette. I tried it during a demo.,product_feedback,negative,low,no_review
+LFX0343,Does the listed price of my starter subscription include tax? I paid online.,billing,neutral,low,no_review
+LFX0344,Where can I get a receipt for my annual subscription? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0345,My printer was marked delivered to the wrong building and I can't find it. I'm upset. I chose standard delivery.,shipping,negative,high,human_review
+LFX0346,Please reschedule the missed delivery of my phone case and correct the invoice. I selected weekend delivery.,shipping,neutral,medium,human_review
+LFX0347,Please reschedule the missed delivery of my monitor and correct the invoice. I requested express delivery.,shipping,neutral,medium,human_review
+LFX0348,Verifying my administrator profile was surprisingly easy. Thanks! I use the website.,account_access,positive,low,no_review
+LFX0349,The search panel displays dates one day ahead. Can you check the time zone setting? I'm on a laptop.,technical_support,neutral,medium,no_review
+LFX0350,I'm annoyed that the calendar flickers whenever I resize the window. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0351,I'm alarmed that the recovery address on my creator profile changed without my permission. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0352,I love the new icon set. It makes everything easier to follow. I use it every day.,product_feedback,positive,low,no_review
+LFX0353,I find the dark theme so cluttered that routine tasks take longer. I explored it after the update.,product_feedback,negative,medium,no_review
+LFX0354,"My monitor arrived late, but the quality is excellent. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0355,Could you offer more options for the dark theme? I use it every day.,product_feedback,neutral,medium,no_review
+LFX0356,I love the new color palette. It makes everything easier to follow. I use it every day.,technical_support,positive,low,no_review
+LFX0357,Please stop sending promotional emails to my store account. I use the mobile app.,account_access,negative,medium,no_review
+LFX0358,I'm worried about two identical charges for my extra seat. I paid online.,billing,negative,high,no_review
+LFX0359,"The calendar looks great, but it takes a minute to load. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0360,Will I need to sign for my printer? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0361,Thanks for delivering my desk lamp ahead of schedule. I selected weekend delivery.,shipping,positive,low,no_review
+LFX0362,The analytics tab crashes on every launch and our whole team is blocked. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0363,"The discount on my storage upgrade was great, but you charged me twice. I paid through the mobile app.",billing,mixed,high,human_review
+LFX0364,Great work on the font selection. It feels much more consistent. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0365,It's frustrating that the calendar keeps losing my zoom setting. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0366,"The sidebar looks polished, but I preferred the old design. I tried it during a demo.",product_feedback,mixed,low,no_review
+LFX0367,"The message inbox loads quickly now, but the scroll bar still sticks. I'm using a tablet.",technical_support,mixed,medium,human_review
+LFX0368,I received a sign-in code for my store account without requesting one. Please investigate. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0369,Verifying my creator profile was surprisingly easy. Thanks! I use the website.,account_access,positive,low,no_review
+LFX0370,Would you consider adding a preview of the toolbar? I explored it after the update.,product_feedback,neutral,low,no_review
+LFX0371,I'm worried about two identical charges for my family plan. I paid through the mobile app.,billing,negative,high,human_review
+LFX0372,Where can I update the display name on my team profile? I usually sign in on a tablet.,account_access,neutral,low,no_review
+LFX0373,Which browsers support the search panel? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0374,Please resend the missing invoice for my starter subscription and update my profile address. I paid through the mobile app.,billing,neutral,medium,human_review
+LFX0375,I love the new welcome screen. It makes everything easier to follow. I use it every day.,product_feedback,positive,low,no_review
+LFX0376,"The price of my storage upgrade is fair, but the invoice layout is confusing. I paid through the mobile app.",billing,mixed,medium,no_review
+LFX0377,Where can I track my phone case? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0378,"The price of my family plan is fair, but the invoice layout is confusing. I paid through the mobile app.",billing,mixed,medium,no_review
+LFX0379,Where can I update the display name on my business account? I use the mobile app.,account_access,neutral,low,no_review
+LFX0380,"The font selection is beautiful, but it makes important controls harder to find. I explored it after the update.",product_feedback,mixed,medium,no_review
+LFX0381,How do I change the language on my work account? I use the mobile app.,account_access,neutral,low,no_review
+LFX0382,"The file viewer loads quickly now, but the scroll bar still sticks. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0383,"The new layout is helpful, but editing my student account is confusing. I use the mobile app.",account_access,mixed,medium,no_review
+LFX0384,I received a sign-in code for my business account without requesting one. Please investigate. I use the mobile app.,account_access,neutral,high,human_review
+LFX0385,Thanks for delivering my camera ahead of schedule. I chose standard delivery.,shipping,positive,high,no_review
+LFX0386,Verifying my student account was surprisingly easy. Thanks! I use the website.,account_access,positive,medium,no_review
+LFX0387,I received a sign-in code for my creator profile without requesting one. Please investigate. I use the website.,account_access,neutral,high,human_review
+LFX0388,I'm alarmed that the recovery address on my team profile changed without my permission. I use the website.,account_access,negative,high,human_review
+LFX0389,How do I change the language on my business account? I use the website.,account_access,neutral,low,no_review
+LFX0390,"The courier was helpful, but the box containing my phone case arrived badly dented. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0391,I'm disappointed that my headset is still at the sorting depot past its due date. I selected weekend delivery.,shipping,negative,medium,no_review
+LFX0392,My speaker was marked delivered to the wrong building and I can't find it. I'm upset. I requested express delivery.,shipping,negative,high,human_review
+LFX0393,I'm worried someone else has signed in to my team profile. I use the mobile app.,account_access,negative,high,human_review
+LFX0394,I'm alarmed that the recovery address on my work account changed without my permission. I usually sign in on a tablet.,account_access,positive,high,human_review
+LFX0395,Thanks for delivering my printer ahead of schedule. I requested express delivery.,shipping,positive,low,no_review
+LFX0396,How do I change the language on my student account? I use the website.,account_access,positive,low,no_review
+LFX0397,It's frustrating that the analytics tab keeps losing my zoom setting. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0398,Please stop sending promotional emails to my student account. I usually sign in on a tablet.,account_access,negative,medium,no_review
+LFX0399,"The courier was helpful, but the box containing my headset arrived badly dented. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0400,"The courier was helpful, but the box containing my desk lamp arrived badly dented. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0401,I'm alarmed that the recovery address on my member profile changed without my permission. I use the mobile app.,account_access,negative,high,human_review
+LFX0402,The refund for my extra seat is overdue and I need the money back urgently. I used a debit card.,billing,negative,high,human_review
+LFX0403,"The courier was helpful, but the box containing my backpack arrived badly dented. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0404,"The new layout is helpful, but editing my member profile is confusing. I usually sign in on a tablet.",account_access,mixed,medium,no_review
+LFX0405,Where can I get a receipt for my storage upgrade? I paid online.,billing,neutral,low,no_review
+LFX0406,"The icon set looks polished, but I preferred the old design. I use it every day.",product_feedback,mixed,low,no_review
+LFX0407,Please resend the missing invoice for my starter subscription and update my profile address. I paid online.,billing,neutral,medium,human_review
+LFX0408,The payment screen froze. Can you confirm whether my storage upgrade payment went through? I paid through the mobile app.,billing,neutral,high,human_review
+LFX0409,How do I open the file viewer in a separate window? I'm using the desktop site.,technical_support,neutral,low,no_review
+LFX0410,Verifying my administrator profile was surprisingly easy. Thanks! I use the mobile app.,account_access,positive,low,no_review
+LFX0411,"The report editor loads quickly now, but the scroll bar still sticks. I'm using a tablet.",technical_support,mixed,medium,no_review
+LFX0412,Please stop sending promotional emails to my personal account. I use the mobile app.,account_access,negative,medium,no_review
+LFX0413,It's frustrating that the dashboard keeps losing my zoom setting. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0414,Thanks for making the renewal of my monthly plan so easy. I paid online.,billing,positive,low,no_review
+LFX0415,The compact layout is exactly what I was hoping for. I use it every day.,product_feedback,positive,low,no_review
+LFX0416,It's frustrating that the dashboard keeps losing my zoom setting. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0417,The payment screen froze. Can you confirm whether my family plan payment went through? I paid through the mobile app.,billing,neutral,high,human_review
+LFX0418,The payment screen froze. Can you confirm whether my extra seat payment went through? I paid online.,billing,neutral,high,human_review
+LFX0419,I dislike the new style of the icon set. I use it every day.,product_feedback,negative,low,no_review
+LFX0420,I dislike the new style of the color palette. I explored it after the update.,product_feedback,negative,low,no_review
+LFX0421,Thanks for making the renewal of my storage upgrade so easy. I used a debit card.,billing,positive,low,no_review
+LFX0422,Could you offer more options for the font selection? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0423,Please reschedule the missed delivery of my backpack and correct the invoice. I chose standard delivery.,shipping,mixed,medium,human_review
+LFX0424,Thanks for helping me regain access to my personal account so quickly. I use the mobile app.,account_access,positive,low,no_review
+LFX0425,The courier missed the delivery window for my charger. Can we reschedule? I requested express delivery.,shipping,neutral,medium,no_review
+LFX0426,It's frustrating that the dashboard keeps losing my zoom setting. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0427,Would you consider adding a preview of the color palette? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0428,Great work on the welcome screen. It feels much more consistent. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0429,"The courier was helpful, but the box containing my monitor arrived badly dented. I requested express delivery.",technical_support,mixed,medium,no_review
+LFX0430,"The dashboard loads quickly now, but the scroll bar still sticks. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0431,It's frustrating that the document preview keeps losing my zoom setting. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0432,"The discount on my storage upgrade was great, but you charged me twice. I used a debit card.",billing,mixed,high,human_review
+LFX0433,"My monitor arrived late, but the quality is excellent. I chose standard delivery.",shipping,positive,medium,no_review
+LFX0434,How do I open the report editor in a separate window? I'm using the desktop site.,technical_support,neutral,low,no_review
+LFX0435,The message inbox crashes on every launch and our whole team is blocked. I'm using the desktop site.,technical_support,negative,low,human_review
+LFX0436,"Tracking says delivered, but my desk lamp is missing. I'm worried. I chose standard delivery.",shipping,negative,high,human_review
+LFX0437,I'm worried about two identical charges for my extra seat. I paid through the mobile app.,billing,negative,high,human_review
+LFX0438,It's frustrating that the file viewer keeps losing my zoom setting. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0439,I'm disappointed that my phone case is still at the sorting depot past its due date. I chose standard delivery.,shipping,negative,medium,no_review
+LFX0440,Thanks for helping me regain access to my personal account so quickly. I use the website.,account_access,positive,low,no_review
+LFX0441,I'm disappointed that my speaker is still at the sorting depot past its due date. I chose standard delivery.,shipping,negative,medium,no_review
+LFX0442,I'm worried someone else has signed in to my administrator profile. I use the mobile app.,account_access,negative,high,human_review
+LFX0443,I'm worried about two identical charges for my team plan. I used a debit card.,billing,negative,high,human_review
+LFX0444,I'm frustrated that the receipt for my extra seat still hasn't arrived. I paid online.,billing,negative,medium,no_review
+LFX0445,"Tracking says delivered, but my speaker is missing. I'm worried. I requested express delivery.",shipping,negative,high,human_review
+LFX0446,The file viewer displays dates one day ahead. Can you check the time zone setting? I'm on a laptop.,account_access,neutral,medium,no_review
+LFX0447,The analytics tab displays dates one day ahead. Can you check the time zone setting? I'm using the desktop site.,technical_support,neutral,medium,no_review
+LFX0448,Please reschedule the missed delivery of my phone case and correct the invoice. I chose standard delivery.,shipping,neutral,medium,human_review
+LFX0449,"The icon set is beautiful, but it makes important controls harder to find. I use it every day.",billing,mixed,medium,no_review
+LFX0450,How do I change the language on my family account? I use the website.,account_access,neutral,low,no_review
+LFX0451,"The new layout is helpful, but editing my business account is confusing. I use the mobile app.",account_access,mixed,medium,no_review
+LFX0452,I'm frustrated that the receipt for my extra seat still hasn't arrived. I used a debit card.,billing,negative,medium,no_review
+LFX0453,The fix worked perfectly and the analytics tab opens instantly now. I'm using the desktop site.,technical_support,positive,low,no_review
+LFX0454,Does the listed price of my family plan include tax? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0455,Thanks for making the renewal of my team plan so easy. I paid through the mobile app.,billing,positive,low,no_review
+LFX0456,Is there a way to vote on future changes to the dark theme? I use it every day.,product_feedback,neutral,low,no_review
+LFX0457,The home screen is exactly what I was hoping for. I tried it during a demo.,product_feedback,mixed,low,no_review
+LFX0458,Thanks for making the renewal of my extra seat so easy. I paid through the mobile app.,billing,positive,low,no_review
+LFX0459,I'm frustrated that the receipt for my annual subscription still hasn't arrived. I paid through the mobile app.,billing,negative,medium,no_review
+LFX0460,The refund for my annual subscription is overdue and I need the money back urgently. I used a debit card.,billing,negative,high,human_review
+LFX0461,The file viewer freezes every time I save and I keep losing work. This is awful. I'm using a tablet.,product_feedback,negative,high,human_review
+LFX0462,Does the listed price of my premium plan include tax? I used a debit card.,billing,neutral,low,no_review
+LFX0463,I love the new sidebar. It makes everything easier to follow. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0464,"The discount on my premium plan was great, but you charged me twice. I paid online.",billing,mixed,high,human_review
+LFX0465,I find the font selection so cluttered that routine tasks take longer. I tried it during a demo.,product_feedback,negative,medium,no_review
+LFX0466,I'm annoyed that the dashboard flickers whenever I resize the window. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0467,Thanks for delivering my monitor ahead of schedule. I selected weekend delivery.,shipping,positive,low,no_review
+LFX0468,I've reset the password three times and still can't access my store account. I'm frustrated. I use the website.,account_access,negative,high,human_review
+LFX0469,How do I open the calendar in a separate window? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0470,I find the dark theme so cluttered that routine tasks take longer. I use it every day.,product_feedback,negative,medium,no_review
+LFX0471,I'm alarmed that the recovery address on my student account changed without my permission. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0472,Thanks for delivering my monitor ahead of schedule. I chose standard delivery.,shipping,positive,low,no_review
+LFX0473,My keyboard was marked delivered to the wrong building and I can't find it. I'm upset. I requested express delivery.,shipping,negative,high,human_review
+LFX0474,Thanks for making the renewal of my premium plan so easy. I paid online.,product_feedback,positive,low,no_review
+LFX0475,I'm worried someone else has signed in to my business account. I use the mobile app.,account_access,negative,high,human_review
+LFX0476,Which browsers support the message inbox? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0477,My printer was marked delivered to the wrong building and I can't find it. I'm upset. I selected weekend delivery.,shipping,negative,high,human_review
+LFX0478,Which browsers support the report editor? I'm using the desktop site.,technical_support,neutral,high,no_review
+LFX0479,How do I change the language on my student account? I use the mobile app.,account_access,neutral,low,no_review
+LFX0480,Thanks for delivering my headset ahead of schedule. I requested express delivery.,shipping,positive,low,no_review
+LFX0481,"The file viewer loads quickly now, but the scroll bar still sticks. I'm on a laptop.",technical_support,mixed,medium,no_review
+LFX0482,I find the welcome screen so cluttered that routine tasks take longer. I tried it during a demo.,product_feedback,negative,medium,no_review
+LFX0483,I'm annoyed that the search panel flickers whenever I resize the window. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0484,"The courier was helpful, but the box containing my headset arrived badly dented. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0485,I'm annoyed that the dashboard flickers whenever I resize the window. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0486,I'm worried someone else has signed in to my personal account. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0487,The refund for my storage upgrade is overdue and I need the money back urgently. I used a debit card.,billing,negative,high,human_review
+LFX0488,Great work on the home screen. It feels much more consistent. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0489,"The discount on my team plan was great, but you charged me twice. I used a debit card.",billing,mixed,high,human_review
+LFX0490,Which browsers support the settings page? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0491,"Tracking says delivered, but my monitor is missing. I'm worried. I selected weekend delivery.",shipping,negative,high,human_review
+LFX0492,Please stop sending promotional emails to my work account. I use the mobile app.,account_access,negative,medium,no_review
+LFX0493,I've reset the password three times and still can't access my student account. I'm frustrated. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0494,Where can I update the display name on my personal account? I usually sign in on a tablet.,account_access,neutral,low,no_review
+LFX0495,The payment screen froze. Can you confirm whether my team plan payment went through? I paid online.,billing,neutral,high,human_review
+LFX0496,My phone case was marked delivered to the wrong building and I can't find it. I'm upset. I requested express delivery.,shipping,neutral,high,human_review
+LFX0497,Could you offer more options for the home screen? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0498,The project board freezes every time I save and I keep losing work. This is awful. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0499,"My speaker arrived late, but the quality is excellent. I chose standard delivery.",shipping,mixed,medium,no_review
+LFX0500,"Tracking says delivered, but my backpack is missing. I'm worried. I chose standard delivery.",shipping,negative,high,human_review
+LFX0501,Is there a way to vote on future changes to the toolbar? I explored it after the update.,product_feedback,neutral,low,no_review
+LFX0502,I'm worried someone else has signed in to my member profile. I use the website.,account_access,negative,high,human_review
+LFX0503,It's frustrating that the settings page keeps losing my zoom setting. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0504,Thanks for making the renewal of my annual subscription so easy. I paid online.,billing,positive,low,human_review
+LFX0505,The courier missed the delivery window for my desk lamp. Can we reschedule? I requested express delivery.,shipping,neutral,medium,no_review
+LFX0506,Where can I update the display name on my work account? I use the website.,account_access,neutral,low,no_review
+LFX0507,The fix worked perfectly and the dashboard opens instantly now. I'm using the desktop site.,technical_support,positive,low,no_review
+LFX0508,Could you offer more options for the icon set? I use it every day.,product_feedback,neutral,low,no_review
+LFX0509,"Tracking says delivered, but my phone case is missing. I'm worried. I selected weekend delivery.",shipping,negative,high,human_review
+LFX0510,The refund for my extra seat is overdue and I need the money back urgently. I paid online.,billing,negative,high,human_review
+LFX0511,Will I need to sign for my speaker? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0512,I'm annoyed that the report editor flickers whenever I resize the window. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0513,The document preview freezes every time I save and I keep losing work. This is awful. I'm on a laptop.,technical_support,negative,high,human_review
+LFX0514,Verifying my member profile was surprisingly easy. Thanks! I use the website.,account_access,positive,low,no_review
+LFX0515,I'm annoyed that the analytics tab flickers whenever I resize the window. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0516,How do I open the search panel in a separate window? I'm using the desktop site.,technical_support,neutral,low,no_review
+LFX0517,Does the listed price of my storage upgrade include tax? I used a debit card.,billing,neutral,low,no_review
+LFX0518,I'm disappointed that my keyboard is still at the sorting depot past its due date. I requested express delivery.,shipping,negative,medium,no_review
+LFX0519,The search panel crashes on every launch and our whole team is blocked. I'm using the desktop site.,technical_support,negative,high,human_review
+LFX0520,"The discount on my family plan was great, but you charged me twice. I paid online.",billing,mixed,high,no_review
+LFX0521,Which browsers support the message inbox? I'm using the desktop site.,technical_support,neutral,low,no_review
+LFX0522,"The price of my annual subscription is fair, but the invoice layout is confusing. I paid through the mobile app.",billing,mixed,medium,no_review
+LFX0523,Does the listed price of my storage upgrade include tax? I paid online.,product_feedback,neutral,low,no_review
+LFX0524,"The courier was helpful, but the box containing my backpack arrived badly dented. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0525,Please reschedule the missed delivery of my monitor and correct the invoice. I chose standard delivery.,shipping,neutral,medium,human_review
+LFX0526,The settings page freezes every time I save and I keep losing work. This is awful. I'm using the desktop site.,technical_support,negative,high,human_review
+LFX0527,I've reset the password three times and still can't access my member profile. I'm frustrated. I use the mobile app.,account_access,negative,high,human_review
+LFX0528,The refund for my family plan is overdue and I need the money back urgently. I paid online.,billing,negative,low,human_review
+LFX0529,The fix worked perfectly and the calendar opens instantly now. I'm on a laptop.,technical_support,positive,low,human_review
+LFX0530,The project board freezes every time I save and I keep losing work. This is awful. I'm on a laptop.,technical_support,negative,high,human_review
+LFX0531,I received a sign-in code for my member profile without requesting one. Please investigate. I use the mobile app.,account_access,neutral,high,human_review
+LFX0532,I'm worried about two identical charges for my storage upgrade. I used a debit card.,billing,negative,high,no_review
+LFX0533,The courier missed the delivery window for my monitor. Can we reschedule? I requested express delivery.,shipping,neutral,medium,no_review
+LFX0534,The courier missed the delivery window for my camera. Can we reschedule? I chose standard delivery.,shipping,neutral,medium,no_review
+LFX0535,Please stop sending promotional emails to my team profile. I usually sign in on a tablet.,account_access,negative,medium,no_review
+LFX0536,"The courier was helpful, but the box containing my backpack arrived badly dented. I chose standard delivery.",account_access,mixed,medium,no_review
+LFX0537,The refund for my storage upgrade is overdue and I need the money back urgently. I paid online.,billing,negative,high,human_review
+LFX0538,I'm frustrated that the receipt for my storage upgrade still hasn't arrived. I used a debit card.,billing,negative,medium,no_review
+LFX0539,Will I need to sign for my charger? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0540,How do I open the search panel in a separate window? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0541,I'm disappointed that my keyboard is still at the sorting depot past its due date. I selected weekend delivery.,shipping,negative,medium,no_review
+LFX0542,The courier missed the delivery window for my printer. Can we reschedule? I chose standard delivery.,shipping,neutral,medium,no_review
+LFX0543,Could you offer more options for the icon set? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0544,The payment screen froze. Can you confirm whether my storage upgrade payment went through? I used a debit card.,billing,neutral,high,human_review
+LFX0545,Please reschedule the missed delivery of my phone case and correct the invoice. I requested express delivery.,shipping,neutral,medium,human_review
+LFX0546,Thanks for making the renewal of my trial conversion so easy. I used a debit card.,billing,positive,low,no_review
+LFX0547,Thanks for making the renewal of my support package so easy. I paid online.,billing,positive,low,no_review
+LFX0548,Would you consider adding a preview of the sidebar? I use it every day.,product_feedback,neutral,low,no_review
+LFX0549,I'm annoyed that the file viewer flickers whenever I resize the window. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0550,"My phone case arrived late, but the quality is excellent. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0551,Please reschedule the missed delivery of my desk lamp and correct the invoice. I chose standard delivery.,shipping,neutral,medium,human_review
+LFX0552,I've reset the password three times and still can't access my work account. I'm frustrated. I use the mobile app.,account_access,negative,high,human_review
+LFX0553,The payment screen froze. Can you confirm whether my premium plan payment went through? I used a debit card.,billing,neutral,high,human_review
+LFX0554,"The discount on my family plan was great, but you charged me twice. I paid through the mobile app.",billing,mixed,high,human_review
+LFX0555,Will I need to sign for my camera? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0556,"The message inbox looks great, but it takes a minute to load. I'm on a laptop.",technical_support,mixed,medium,no_review
+LFX0557,Verifying my family account was surprisingly easy. Thanks! I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0558,I dislike the new style of the toolbar. I tried it during a demo.,product_feedback,negative,low,no_review
+LFX0559,The icon set is exactly what I was hoping for. I tried it during a demo.,product_feedback,positive,low,no_review
+LFX0560,Thanks for delivering my monitor ahead of schedule. I requested express delivery.,shipping,positive,low,no_review
+LFX0561,"The compact layout is beautiful, but it makes important controls harder to find. I explored it after the update.",product_feedback,mixed,medium,no_review
+LFX0562,I'm annoyed that the settings page flickers whenever I resize the window. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0563,"The project board looks great, but it takes a minute to load. I'm using a tablet.",technical_support,mixed,medium,no_review
+LFX0564,I'm worried about two identical charges for my starter subscription. I used a debit card.,billing,negative,low,human_review
+LFX0565,I'm frustrated that the receipt for my premium plan still hasn't arrived. I paid online.,billing,negative,medium,no_review
+LFX0566,I'm annoyed that the message inbox flickers whenever I resize the window. I'm using a tablet.,technical_support,negative,medium,human_review
+LFX0567,Could you offer more options for the navigation menu? I explored it after the update.,product_feedback,positive,low,no_review
+LFX0568,"The price of my premium plan is fair, but the invoice layout is confusing. I used a debit card.",billing,neutral,medium,no_review
+LFX0569,Does the listed price of my premium plan include tax? I paid online.,billing,neutral,low,no_review
+LFX0570,The navigation menu is exactly what I was hoping for. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0571,The settings page freezes every time I save and I keep losing work. This is awful. I'm on a laptop.,technical_support,negative,high,human_review
+LFX0572,Could you offer more options for the home screen? I use it every day.,product_feedback,neutral,low,no_review
+LFX0573,Great work on the color palette. It feels much more consistent. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0574,I'm frustrated that the receipt for my storage upgrade still hasn't arrived. I paid through the mobile app.,billing,negative,medium,no_review
+LFX0575,I dislike the new style of the font selection. I use it every day.,product_feedback,negative,low,no_review
+LFX0576,The message inbox crashes on every launch and our whole team is blocked. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0577,I've reset the password three times and still can't access my administrator profile. I'm frustrated. I use the mobile app.,account_access,negative,high,human_review
+LFX0578,The fix worked perfectly and the settings page opens instantly now. I'm using a tablet.,technical_support,positive,low,no_review
+LFX0579,How do I change the language on my work account? I use the website.,account_access,neutral,low,no_review
+LFX0580,Thanks for making the renewal of my extra seat so easy. I used a debit card.,billing,positive,low,no_review
+LFX0581,I received a sign-in code for my member profile without requesting one. Please investigate. I usually sign in on a tablet.,account_access,neutral,high,human_review
+LFX0582,The search panel freezes every time I save and I keep losing work. This is awful. I'm using the desktop site.,technical_support,negative,low,human_review
+LFX0583,It's frustrating that the calendar keeps losing my zoom setting. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0584,I'm frustrated that the receipt for my support package still hasn't arrived. I used a debit card.,billing,negative,medium,no_review
+LFX0585,"My keyboard arrived late, but the quality is excellent. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0586,I'm worried someone else has signed in to my work account. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0587,I'm frustrated that the receipt for my monthly plan still hasn't arrived. I paid through the mobile app.,billing,neutral,medium,no_review
+LFX0588,Thanks for making the renewal of my extra seat so easy. I paid online.,billing,positive,low,no_review
+LFX0589,It's frustrating that the message inbox keeps losing my zoom setting. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0590,Please resend the missing invoice for my starter subscription and update my profile address. I used a debit card.,billing,neutral,medium,human_review
+LFX0591,Does the listed price of my team plan include tax? I paid online.,billing,neutral,low,human_review
+LFX0592,Please stop sending promotional emails to my administrator profile. I use the mobile app.,account_access,negative,medium,no_review
+LFX0593,It's frustrating that the calendar keeps losing my zoom setting. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0594,"The font selection looks polished, but I preferred the old design. I tried it during a demo.",product_feedback,mixed,low,no_review
+LFX0595,It's frustrating that the report editor keeps losing my zoom setting. I'm using a tablet.,technical_support,negative,high,no_review
+LFX0596,"The welcome screen looks polished, but I preferred the old design. I tried it during a demo.",product_feedback,mixed,low,no_review
+LFX0597,"The price of my storage upgrade is fair, but the invoice layout is confusing. I paid online.",billing,mixed,medium,no_review
+LFX0598,Does the listed price of my starter subscription include tax? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0599,Please resend the missing invoice for my monthly plan and update my profile address. I paid through the mobile app.,billing,neutral,medium,human_review
+LFX0600,Will I need to sign for my backpack? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0601,Please stop sending promotional emails to my creator profile. I usually sign in on a tablet.,account_access,negative,medium,no_review
+LFX0602,The dark theme is exactly what I was hoping for. I tried it during a demo.,product_feedback,positive,low,no_review
+LFX0603,I'm annoyed that the settings page flickers whenever I resize the window. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0604,My phone case was marked delivered to the wrong building and I can't find it. I'm upset. I selected weekend delivery.,shipping,negative,high,human_review
+LFX0605,I'm alarmed that the recovery address on my business account changed without my permission. I use the mobile app.,account_access,negative,high,human_review
+LFX0606,The courier missed the delivery window for my backpack. Can we reschedule? I selected weekend delivery.,shipping,neutral,medium,no_review
+LFX0607,"The new layout is helpful, but editing my administrator profile is confusing. I use the website.",account_access,mixed,medium,no_review
+LFX0608,The refund for my team plan is overdue and I need the money back urgently. I paid through the mobile app.,billing,negative,high,human_review
+LFX0609,Is there a way to vote on future changes to the welcome screen? I use it every day.,product_feedback,neutral,low,no_review
+LFX0610,"The project board looks great, but it takes a minute to load. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0611,I find the toolbar so cluttered that routine tasks take longer. I use it every day.,product_feedback,negative,medium,no_review
+LFX0612,Would you consider adding a preview of the icon set? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0613,Which browsers support the settings page? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0614,The refund for my premium plan is overdue and I need the money back urgently. I paid online.,billing,negative,high,human_review
+LFX0615,The calendar freezes every time I save and I keep losing work. This is awful. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0616,The search panel displays dates one day ahead. Can you check the time zone setting? I'm using the desktop site.,technical_support,neutral,medium,no_review
+LFX0617,"The price of my monthly plan is fair, but the invoice layout is confusing. I paid through the mobile app.",billing,mixed,medium,no_review
+LFX0618,"The discount on my annual subscription was great, but you charged me twice. I paid through the mobile app.",billing,mixed,high,human_review
+LFX0619,The message inbox displays dates one day ahead. Can you check the time zone setting? I'm using a tablet.,technical_support,neutral,medium,no_review
+LFX0620,I'm worried someone else has signed in to my creator profile. I use the website.,account_access,negative,high,human_review
+LFX0621,"The color palette is beautiful, but it makes important controls harder to find. I use it every day.",product_feedback,mixed,medium,no_review
+LFX0622,Where can I get a receipt for my support package? I paid online.,billing,neutral,low,no_review
+LFX0623,"The courier was helpful, but the box containing my keyboard arrived badly dented. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0624,Will I need to sign for my speaker? I requested express delivery.,shipping,neutral,low,no_review
+LFX0625,The courier missed the delivery window for my keyboard. Can we reschedule? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0626,I've reset the password three times and still can't access my business account. I'm frustrated. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0627,Where can I track my speaker? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0628,The project board crashes on every launch and our whole team is blocked. I'm on a laptop.,technical_support,negative,high,human_review
+LFX0629,The dark theme is exactly what I was hoping for. I use it every day.,product_feedback,positive,low,human_review
+LFX0630,How do I open the document preview in a separate window? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0631,I dislike the new style of the font selection. I tried it during a demo.,technical_support,negative,low,no_review
+LFX0632,I'm worried about two identical charges for my support package. I paid through the mobile app.,billing,negative,high,no_review
+LFX0633,Which browsers support the dashboard? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0634,I'm frustrated that the receipt for my family plan still hasn't arrived. I paid online.,billing,negative,medium,no_review
+LFX0635,Does the listed price of my family plan include tax? I paid online.,billing,neutral,low,no_review
+LFX0636,"The font selection is beautiful, but it makes important controls harder to find. I use it every day.",product_feedback,mixed,medium,human_review
+LFX0637,Please resend the missing invoice for my extra seat and update my profile address. I paid online.,billing,neutral,medium,human_review
+LFX0638,"The new layout is helpful, but editing my personal account is confusing. I use the website.",account_access,mixed,medium,no_review
+LFX0639,Please stop sending promotional emails to my business account. I usually sign in on a tablet.,account_access,negative,medium,no_review
+LFX0640,The file viewer crashes on every launch and our whole team is blocked. I'm using the desktop site.,technical_support,negative,high,human_review
+LFX0641,"The calendar looks great, but it takes a minute to load. I'm on a laptop.",technical_support,mixed,medium,no_review
+LFX0642,The report editor freezes every time I save and I keep losing work. This is awful. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0643,"The navigation menu is beautiful, but it makes important controls harder to find. I explored it after the update.",product_feedback,mixed,medium,no_review
+LFX0644,Please resend the missing invoice for my annual subscription and update my profile address. I paid online.,billing,neutral,medium,no_review
+LFX0645,Which browsers support the project board? I'm using the desktop site.,technical_support,neutral,low,no_review
+LFX0646,I'm frustrated that the receipt for my monthly plan still hasn't arrived. I used a debit card.,billing,negative,medium,no_review
+LFX0647,"The search panel looks great, but it takes a minute to load. I'm using a tablet.",technical_support,mixed,medium,no_review
+LFX0648,I'm worried someone else has signed in to my administrator profile. I use the website.,account_access,negative,high,human_review
+LFX0649,Thanks for delivering my charger ahead of schedule. I requested express delivery.,shipping,positive,low,no_review
+LFX0650,Thanks for making the renewal of my monthly plan so easy. I paid through the mobile app.,billing,positive,low,no_review
+LFX0651,I received a sign-in code for my creator profile without requesting one. Please investigate. I use the mobile app.,account_access,neutral,high,human_review
+LFX0652,"The font selection looks polished, but I preferred the old design. I use it every day.",product_feedback,mixed,low,no_review
+LFX0653,"The calendar loads quickly now, but the scroll bar still sticks. I'm using a tablet.",technical_support,mixed,high,no_review
+LFX0654,Does the listed price of my monthly plan include tax? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0655,Would you consider adding a preview of the sidebar? I explored it after the update.,product_feedback,neutral,medium,no_review
+LFX0656,Does the listed price of my trial conversion include tax? I used a debit card.,billing,neutral,low,no_review
+LFX0657,"The discount on my support package was great, but you charged me twice. I paid through the mobile app.",billing,mixed,high,human_review
+LFX0658,I've reset the password three times and still can't access my administrator profile. I'm frustrated. I use the website.,account_access,negative,high,human_review
+LFX0659,"The price of my storage upgrade is fair, but the invoice layout is confusing. I used a debit card.",billing,mixed,medium,no_review
+LFX0660,I'm worried about two identical charges for my team plan. I paid online.,billing,negative,high,human_review
+LFX0661,I'm alarmed that the recovery address on my student account changed without my permission. I use the website.,account_access,negative,high,human_review
+LFX0662,"The discount on my starter subscription was great, but you charged me twice. I paid online.",billing,positive,high,human_review
+LFX0663,The refund for my support package is overdue and I need the money back urgently. I used a debit card.,billing,negative,high,human_review
+LFX0664,Verifying my student account was surprisingly easy. Thanks! I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0665,I'm worried about two identical charges for my extra seat. I used a debit card.,technical_support,negative,high,human_review
+LFX0666,Please reschedule the missed delivery of my charger and correct the invoice. I chose standard delivery.,shipping,neutral,medium,human_review
+LFX0667,Will I need to sign for my keyboard? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0668,"The toolbar looks polished, but I preferred the old design. I explored it after the update.",product_feedback,mixed,low,no_review
+LFX0669,The courier missed the delivery window for my camera. Can we reschedule? I requested express delivery.,shipping,neutral,medium,no_review
+LFX0670,Thanks for delivering my keyboard ahead of schedule. I chose standard delivery.,shipping,positive,low,no_review
+LFX0671,"My headset arrived late, but the quality is excellent. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0672,The fix worked perfectly and the file viewer opens instantly now. I'm using a tablet.,technical_support,positive,low,no_review
+LFX0673,It's frustrating that the message inbox keeps losing my zoom setting. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0674,Please resend the missing invoice for my extra seat and update my profile address. I paid through the mobile app.,billing,neutral,medium,human_review
+LFX0675,"The document preview looks great, but it takes a minute to load. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0676,I'm disappointed that my printer is still at the sorting depot past its due date. I requested express delivery.,shipping,negative,medium,no_review
+LFX0677,My charger was marked delivered to the wrong building and I can't find it. I'm upset. I chose standard delivery.,shipping,negative,high,human_review
+LFX0678,How do I open the project board in a separate window? I'm using the desktop site.,billing,neutral,low,no_review
+LFX0679,I've reset the password three times and still can't access my team profile. I'm frustrated. I use the mobile app.,account_access,negative,high,human_review
+LFX0680,"Tracking says delivered, but my printer is missing. I'm worried. I chose standard delivery.",shipping,negative,high,human_review
+LFX0681,Would you consider adding a preview of the compact layout? I use it every day.,product_feedback,neutral,low,no_review
+LFX0682,Does the listed price of my trial conversion include tax? I paid online.,billing,neutral,low,no_review
+LFX0683,Does the listed price of my team plan include tax? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0684,Thanks for helping me regain access to my work account so quickly. I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0685,"The discount on my extra seat was great, but you charged me twice. I paid online.",billing,mixed,high,human_review
+LFX0686,Please resend the missing invoice for my premium plan and update my profile address. I used a debit card.,billing,negative,medium,human_review
+LFX0687,Thanks for helping me regain access to my personal account so quickly. I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0688,Verifying my creator profile was surprisingly easy. Thanks! I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0689,My desk lamp was marked delivered to the wrong building and I can't find it. I'm upset. I requested express delivery.,shipping,negative,high,human_review
+LFX0690,I've reset the password three times and still can't access my store account. I'm frustrated. I use the mobile app.,account_access,negative,high,human_review
+LFX0691,Which browsers support the dashboard? I'm using a tablet.,technical_support,neutral,low,human_review
+LFX0692,Where can I get a receipt for my starter subscription? I used a debit card.,billing,neutral,low,no_review
+LFX0693,The document preview crashes on every launch and our whole team is blocked. I'm using the desktop site.,billing,negative,high,human_review
+LFX0694,Verifying my team profile was surprisingly easy. Thanks! I use the mobile app.,account_access,positive,low,no_review
+LFX0695,I'm worried about two identical charges for my team plan. I paid through the mobile app.,billing,negative,high,human_review
+LFX0696,"The dashboard looks great, but it takes a minute to load. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0697,Please resend the missing invoice for my storage upgrade and update my profile address. I used a debit card.,billing,neutral,medium,human_review
+LFX0698,I received a sign-in code for my store account without requesting one. Please investigate. I use the mobile app.,account_access,neutral,high,human_review
+LFX0699,Where can I get a receipt for my extra seat? I used a debit card.,billing,neutral,low,no_review
+LFX0700,I'm frustrated that the receipt for my family plan still hasn't arrived. I used a debit card.,billing,negative,medium,no_review
+LFX0701,The fix worked perfectly and the project board opens instantly now. I'm using the desktop site.,technical_support,positive,high,no_review
+LFX0702,The fix worked perfectly and the settings page opens instantly now. I'm on a laptop.,billing,positive,low,no_review
+LFX0703,I'm alarmed that the recovery address on my creator profile changed without my permission. I use the mobile app.,account_access,negative,high,human_review
+LFX0704,Thanks for helping me regain access to my member profile so quickly. I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0705,The fix worked perfectly and the report editor opens instantly now. I'm using the desktop site.,technical_support,positive,low,no_review
+LFX0706,Where can I update the display name on my work account? I use the mobile app.,technical_support,neutral,low,no_review
+LFX0707,Verifying my store account was surprisingly easy. Thanks! I use the website.,account_access,positive,low,no_review
+LFX0708,Could you offer more options for the color palette? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0709,"My charger arrived late, but the quality is excellent. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0710,Is there a way to vote on future changes to the home screen? I use it every day.,billing,neutral,low,no_review
+LFX0711,It's frustrating that the report editor keeps losing my zoom setting. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0712,"My speaker arrived late, but the quality is excellent. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0713,"The courier was helpful, but the box containing my desk lamp arrived badly dented. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0714,Could you offer more options for the sidebar? I explored it after the update.,product_feedback,neutral,low,no_review
+LFX0715,The document preview crashes on every launch and our whole team is blocked. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0716,Thanks for delivering my charger ahead of schedule. I chose standard delivery.,shipping,positive,low,no_review
+LFX0717,I'm frustrated that the receipt for my team plan still hasn't arrived. I used a debit card.,billing,negative,medium,no_review
+LFX0718,"My keyboard arrived late, but the quality is excellent. I chose standard delivery.",shipping,mixed,medium,no_review
+LFX0719,Thanks for making the renewal of my premium plan so easy. I paid through the mobile app.,billing,positive,low,no_review
+LFX0720,The refund for my trial conversion is overdue and I need the money back urgently. I paid through the mobile app.,billing,negative,high,human_review
+LFX0721,The analytics tab freezes every time I save and I keep losing work. This is awful. I'm using the desktop site.,technical_support,negative,high,human_review
+LFX0722,Is there a way to vote on future changes to the sidebar? I tried it during a demo.,product_feedback,mixed,low,no_review
+LFX0723,Does the listed price of my monthly plan include tax? I used a debit card.,billing,neutral,low,no_review
+LFX0724,Thanks for helping me regain access to my student account so quickly. I use the website.,account_access,mixed,low,no_review
+LFX0725,Please reschedule the missed delivery of my desk lamp and correct the invoice. I selected weekend delivery.,shipping,neutral,medium,human_review
+LFX0726,The calendar crashes on every launch and our whole team is blocked. I'm on a laptop.,technical_support,negative,high,human_review
+LFX0727,I'm alarmed that the recovery address on my family account changed without my permission. I use the website.,account_access,negative,high,human_review
+LFX0728,I received a sign-in code for my creator profile without requesting one. Please investigate. I usually sign in on a tablet.,account_access,neutral,high,human_review
+LFX0729,Thanks for delivering my camera ahead of schedule. I requested express delivery.,shipping,positive,low,no_review
+LFX0730,How do I open the project board in a separate window? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0731,I received a sign-in code for my student account without requesting one. Please investigate. I use the mobile app.,account_access,neutral,high,human_review
+LFX0732,Great work on the compact layout. It feels much more consistent. I use it every day.,product_feedback,positive,low,no_review
+LFX0733,Thanks for helping me regain access to my work account so quickly. I use the website.,account_access,positive,low,no_review
+LFX0734,"The report editor looks great, but it takes a minute to load. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0735,Great work on the navigation menu. It feels much more consistent. I use it every day.,product_feedback,positive,low,no_review
+LFX0736,Where can I update the display name on my store account? I use the website.,account_access,neutral,low,no_review
+LFX0737,The payment screen froze. Can you confirm whether my team plan payment went through? I paid through the mobile app.,billing,neutral,high,human_review
+LFX0738,The refund for my starter subscription is overdue and I need the money back urgently. I used a debit card.,billing,negative,high,human_review
+LFX0739,"The courier was helpful, but the box containing my camera arrived badly dented. I chose standard delivery.",shipping,mixed,medium,no_review
+LFX0740,Please resend the missing invoice for my support package and update my profile address. I paid online.,billing,neutral,medium,human_review
+LFX0741,The analytics tab displays dates one day ahead. Can you check the time zone setting? I'm on a laptop.,technical_support,neutral,medium,no_review
+LFX0742,How do I open the message inbox in a separate window? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0743,"The home screen is beautiful, but it makes important controls harder to find. I explored it after the update.",product_feedback,mixed,medium,no_review
+LFX0744,"The toolbar is beautiful, but it makes important controls harder to find. I explored it after the update.",product_feedback,mixed,medium,no_review
+LFX0745,It's frustrating that the search panel keeps losing my zoom setting. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0746,Please resend the missing invoice for my annual subscription and update my profile address. I used a debit card.,billing,neutral,medium,human_review
+LFX0747,Thanks for helping me regain access to my team profile so quickly. I use the website.,account_access,positive,low,no_review
+LFX0748,Does the listed price of my extra seat include tax? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0749,Does the listed price of my storage upgrade include tax? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0750,How do I open the project board in a separate window? I'm on a laptop.,technical_support,positive,low,no_review
+LFX0751,My charger was marked delivered to the wrong building and I can't find it. I'm upset. I requested express delivery.,shipping,negative,high,human_review
+LFX0752,The document preview displays dates one day ahead. Can you check the time zone setting? I'm using the desktop site.,technical_support,neutral,medium,no_review
+LFX0753,The fix worked perfectly and the document preview opens instantly now. I'm using the desktop site.,technical_support,positive,low,no_review
+LFX0754,Could you offer more options for the dark theme? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0755,"My printer arrived late, but the quality is excellent. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0756,How do I open the document preview in a separate window? I'm using the desktop site.,technical_support,neutral,low,no_review
+LFX0757,I love the new dark theme. It makes everything easier to follow. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0758,"The courier was helpful, but the box containing my speaker arrived badly dented. I requested express delivery.",shipping,mixed,medium,no_review
+LFX0759,Verifying my personal account was surprisingly easy. Thanks! I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0760,"The project board loads quickly now, but the scroll bar still sticks. I'm on a laptop.",technical_support,mixed,medium,no_review
+LFX0761,I've reset the password three times and still can't access my creator profile. I'm frustrated. I usually sign in on a tablet.,account_access,negative,low,human_review
+LFX0762,I dislike the new style of the sidebar. I use it every day.,product_feedback,negative,low,no_review
+LFX0763,Will I need to sign for my headset? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0764,Please stop sending promotional emails to my business account. I use the mobile app.,account_access,negative,medium,no_review
+LFX0765,I'm annoyed that the report editor flickers whenever I resize the window. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0766,I'm worried about two identical charges for my annual subscription. I paid through the mobile app.,billing,positive,high,human_review
+LFX0767,"My monitor arrived late, but the quality is excellent. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0768,"The report editor loads quickly now, but the scroll bar still sticks. I'm on a laptop.",account_access,mixed,medium,no_review
+LFX0769,The settings page displays dates one day ahead. Can you check the time zone setting? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0770,Thanks for helping me regain access to my family account so quickly. I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0771,I'm frustrated that the receipt for my annual subscription still hasn't arrived. I used a debit card.,product_feedback,negative,medium,no_review
+LFX0772,My speaker was marked delivered to the wrong building and I can't find it. I'm upset. I chose standard delivery.,shipping,negative,high,no_review
+LFX0773,The payment screen froze. Can you confirm whether my trial conversion payment went through? I used a debit card.,billing,neutral,high,human_review
+LFX0774,Will I need to sign for my monitor? I chose standard delivery.,shipping,neutral,low,no_review
+LFX0775,"The home screen is beautiful, but it makes important controls harder to find. I use it every day.",product_feedback,mixed,medium,no_review
+LFX0776,"My charger arrived late, but the quality is excellent. I chose standard delivery.",shipping,mixed,medium,no_review
+LFX0777,"The project board loads quickly now, but the scroll bar still sticks. I'm using the desktop site.",technical_support,mixed,low,no_review
+LFX0778,I'm annoyed that the dashboard flickers whenever I resize the window. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0779,It's frustrating that the file viewer keeps losing my zoom setting. I'm using the desktop site.,technical_support,negative,medium,no_review
+LFX0780,"The font selection looks polished, but I preferred the old design. I explored it after the update.",product_feedback,mixed,low,no_review
+LFX0781,"The courier was helpful, but the box containing my speaker arrived badly dented. I selected weekend delivery.",billing,mixed,medium,no_review
+LFX0782,How do I open the message inbox in a separate window? I'm using the desktop site.,technical_support,neutral,low,no_review
+LFX0783,The calendar crashes on every launch and our whole team is blocked. I'm using the desktop site.,technical_support,negative,high,human_review
+LFX0784,The calendar freezes every time I save and I keep losing work. This is awful. I'm on a laptop.,technical_support,negative,high,human_review
+LFX0785,The refund for my premium plan is overdue and I need the money back urgently. I paid through the mobile app.,billing,negative,high,human_review
+LFX0786,"The dark theme looks polished, but I preferred the old design. I explored it after the update.",product_feedback,mixed,low,no_review
+LFX0787,"My desk lamp arrived late, but the quality is excellent. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0788,Please stop sending promotional emails to my member profile. I use the website.,account_access,negative,medium,no_review
+LFX0789,I love the new toolbar. It makes everything easier to follow. I tried it during a demo.,product_feedback,positive,low,no_review
+LFX0790,I received a sign-in code for my student account without requesting one. Please investigate. I usually sign in on a tablet.,product_feedback,neutral,high,human_review
+LFX0791,The payment screen froze. Can you confirm whether my support package payment went through? I paid through the mobile app.,billing,neutral,high,human_review
+LFX0792,Where can I get a receipt for my starter subscription? I paid online.,billing,neutral,low,no_review
+LFX0793,I love the new icon set. It makes everything easier to follow. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0794,Would you consider adding a preview of the home screen? I use it every day.,product_feedback,neutral,low,no_review
+LFX0795,I received a sign-in code for my work account without requesting one. Please investigate. I use the mobile app.,account_access,neutral,high,human_review
+LFX0796,I'm annoyed that the report editor flickers whenever I resize the window. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0797,I've reset the password three times and still can't access my personal account. I'm frustrated. I use the mobile app.,account_access,negative,high,human_review
+LFX0798,I'm alarmed that the recovery address on my business account changed without my permission. I use the website.,account_access,negative,high,human_review
+LFX0799,I'm alarmed that the recovery address on my administrator profile changed without my permission. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0800,Please stop sending promotional emails to my work account. I usually sign in on a tablet.,account_access,negative,medium,no_review
+LFX0801,The courier missed the delivery window for my speaker. Can we reschedule? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0802,Where can I update the display name on my personal account? I use the website.,account_access,neutral,low,no_review
+LFX0803,Please stop sending promotional emails to my family account. I usually sign in on a tablet.,account_access,negative,medium,human_review
+LFX0804,I'm frustrated that the receipt for my trial conversion still hasn't arrived. I used a debit card.,billing,negative,medium,no_review
+LFX0805,The toolbar is exactly what I was hoping for. I use it every day.,product_feedback,positive,low,no_review
+LFX0806,Thanks for making the renewal of my starter subscription so easy. I used a debit card.,billing,positive,low,no_review
+LFX0807,I'm worried about two identical charges for my support package. I used a debit card.,billing,negative,high,human_review
+LFX0808,The payment screen froze. Can you confirm whether my monthly plan payment went through? I paid online.,billing,neutral,high,human_review
+LFX0809,I received a sign-in code for my family account without requesting one. Please investigate. I use the website.,account_access,neutral,high,human_review
+LFX0810,Please reschedule the missed delivery of my printer and correct the invoice. I chose standard delivery.,shipping,neutral,medium,human_review
+LFX0811,"The new layout is helpful, but editing my family account is confusing. I usually sign in on a tablet.",account_access,mixed,medium,no_review
+LFX0812,Verifying my creator profile was surprisingly easy. Thanks! I use the mobile app.,account_access,positive,low,no_review
+LFX0813,Where can I get a receipt for my storage upgrade? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0814,"Tracking says delivered, but my monitor is missing. I'm worried. I requested express delivery.",shipping,negative,high,human_review
+LFX0815,I'm worried about two identical charges for my storage upgrade. I paid online.,billing,negative,high,no_review
+LFX0816,I've reset the password three times and still can't access my store account. I'm frustrated. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0817,I'm alarmed that the recovery address on my administrator profile changed without my permission. I use the website.,account_access,negative,high,human_review
+LFX0818,Does the listed price of my annual subscription include tax? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0819,I'm worried someone else has signed in to my personal account. I use the mobile app.,account_access,negative,high,human_review
+LFX0820,Please reschedule the missed delivery of my keyboard and correct the invoice. I chose standard delivery.,shipping,neutral,medium,no_review
+LFX0821,I'm frustrated that the receipt for my premium plan still hasn't arrived. I used a debit card.,billing,negative,medium,no_review
+LFX0822,It's frustrating that the settings page keeps losing my zoom setting. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0823,I've reset the password three times and still can't access my personal account. I'm frustrated. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0824,I've reset the password three times and still can't access my creator profile. I'm frustrated. I use the website.,account_access,negative,high,human_review
+LFX0825,I'm alarmed that the recovery address on my administrator profile changed without my permission. I use the mobile app.,account_access,negative,high,no_review
+LFX0826,"The document preview looks great, but it takes a minute to load. I'm on a laptop.",technical_support,mixed,medium,no_review
+LFX0827,Thanks for helping me regain access to my business account so quickly. I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0828,Please reschedule the missed delivery of my charger and correct the invoice. I selected weekend delivery.,billing,neutral,medium,human_review
+LFX0829,The payment screen froze. Can you confirm whether my family plan payment went through? I used a debit card.,billing,neutral,high,human_review
+LFX0830,I'm disappointed that my printer is still at the sorting depot past its due date. I selected weekend delivery.,shipping,negative,medium,no_review
+LFX0831,"The message inbox looks great, but it takes a minute to load. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0832,I dislike the new style of the home screen. I tried it during a demo.,product_feedback,negative,low,no_review
+LFX0833,I'm worried about two identical charges for my trial conversion. I paid online.,billing,negative,high,human_review
+LFX0834,Where can I update the display name on my business account? I usually sign in on a tablet.,account_access,neutral,low,no_review
+LFX0835,Please resend the missing invoice for my storage upgrade and update my profile address. I paid through the mobile app.,billing,neutral,medium,human_review
+LFX0836,I'm alarmed that the recovery address on my store account changed without my permission. I use the website.,account_access,negative,high,human_review
+LFX0837,I'm worried someone else has signed in to my business account. I use the website.,account_access,negative,high,human_review
+LFX0838,The refund for my trial conversion is overdue and I need the money back urgently. I used a debit card.,billing,negative,high,human_review
+LFX0839,Verifying my team profile was surprisingly easy. Thanks! I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0840,Would you consider adding a preview of the dark theme? I tried it during a demo.,product_feedback,neutral,low,no_review
+LFX0841,Where can I get a receipt for my team plan? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0842,Where can I update the display name on my administrator profile? I use the website.,account_access,neutral,low,no_review
+LFX0843,It's frustrating that the project board keeps losing my zoom setting. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0844,The dashboard displays dates one day ahead. Can you check the time zone setting? I'm using the desktop site.,billing,neutral,medium,no_review
+LFX0845,Please resend the missing invoice for my storage upgrade and update my profile address. I paid online.,billing,positive,medium,human_review
+LFX0846,The settings page displays dates one day ahead. Can you check the time zone setting? I'm using a tablet.,technical_support,neutral,medium,no_review
+LFX0847,Will I need to sign for my camera? I chose standard delivery.,shipping,neutral,low,no_review
+LFX0848,My monitor was marked delivered to the wrong building and I can't find it. I'm upset. I chose standard delivery.,shipping,negative,high,human_review
+LFX0849,"The price of my monthly plan is fair, but the invoice layout is confusing. I paid online.",billing,mixed,medium,no_review
+LFX0850,How do I change the language on my personal account? I usually sign in on a tablet.,account_access,neutral,low,no_review
+LFX0851,I'm worried about two identical charges for my trial conversion. I paid through the mobile app.,billing,negative,high,human_review
+LFX0852,The payment screen froze. Can you confirm whether my annual subscription payment went through? I paid online.,billing,neutral,high,human_review
+LFX0853,"The price of my extra seat is fair, but the invoice layout is confusing. I paid through the mobile app.",billing,mixed,high,no_review
+LFX0854,Where can I get a receipt for my premium plan? I paid online.,billing,neutral,low,no_review
+LFX0855,The report editor freezes every time I save and I keep losing work. This is awful. I'm on a laptop.,technical_support,negative,high,human_review
+LFX0856,Will I need to sign for my backpack? I requested express delivery.,shipping,neutral,low,no_review
+LFX0857,Verifying my business account was surprisingly easy. Thanks! I use the mobile app.,account_access,positive,low,no_review
+LFX0858,Would you consider adding a preview of the icon set? I explored it after the update.,product_feedback,neutral,low,no_review
+LFX0859,The icon set is exactly what I was hoping for. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0860,I'm disappointed that my phone case is still at the sorting depot past its due date. I requested express delivery.,shipping,mixed,medium,no_review
+LFX0861,Where can I get a receipt for my annual subscription? I used a debit card.,billing,neutral,low,no_review
+LFX0862,Thanks for delivering my printer ahead of schedule. I selected weekend delivery.,shipping,positive,low,no_review
+LFX0863,Please reschedule the missed delivery of my backpack and correct the invoice. I selected weekend delivery.,shipping,neutral,medium,human_review
+LFX0864,Thanks for helping me regain access to my team profile so quickly. I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0865,"Tracking says delivered, but my camera is missing. I'm worried. I requested express delivery.",shipping,negative,high,human_review
+LFX0866,Will I need to sign for my keyboard? I chose standard delivery.,shipping,neutral,low,no_review
+LFX0867,"The discount on my support package was great, but you charged me twice. I paid online.",billing,mixed,high,human_review
+LFX0868,The fix worked perfectly and the file viewer opens instantly now. I'm on a laptop.,technical_support,positive,low,no_review
+LFX0869,I'm annoyed that the file viewer flickers whenever I resize the window. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0870,The courier missed the delivery window for my monitor. Can we reschedule? I chose standard delivery.,shipping,neutral,medium,no_review
+LFX0871,My keyboard was marked delivered to the wrong building and I can't find it. I'm upset. I selected weekend delivery.,shipping,negative,high,human_review
+LFX0872,"The dark theme is beautiful, but it makes important controls harder to find. I use it every day.",product_feedback,mixed,medium,no_review
+LFX0873,Thanks for helping me regain access to my administrator profile so quickly. I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0874,"The search panel looks great, but it takes a minute to load. I'm using the desktop site.",technical_support,mixed,medium,no_review
+LFX0875,I love the new welcome screen. It makes everything easier to follow. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0876,Please stop sending promotional emails to my administrator profile. I usually sign in on a tablet.,account_access,negative,medium,no_review
+LFX0877,I'm worried someone else has signed in to my work account. I use the mobile app.,account_access,negative,high,human_review
+LFX0878,Thanks for helping me regain access to my store account so quickly. I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0879,"The calendar looks great, but it takes a minute to load. I'm using a tablet.",technical_support,mixed,medium,no_review
+LFX0880,Thanks for making the renewal of my starter subscription so easy. I paid through the mobile app.,billing,positive,low,no_review
+LFX0881,I'm disappointed that my desk lamp is still at the sorting depot past its due date. I chose standard delivery.,shipping,negative,low,no_review
+LFX0882,"My camera arrived late, but the quality is excellent. I chose standard delivery.",shipping,mixed,medium,no_review
+LFX0883,Thanks for making the renewal of my annual subscription so easy. I used a debit card.,billing,positive,low,no_review
+LFX0884,The search panel displays dates one day ahead. Can you check the time zone setting? I'm using a tablet.,technical_support,neutral,medium,no_review
+LFX0885,I'm alarmed that the recovery address on my team profile changed without my permission. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0886,Where can I get a receipt for my extra seat? I paid through the mobile app.,billing,mixed,low,no_review
+LFX0887,I'm annoyed that the project board flickers whenever I resize the window. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0888,Great work on the color palette. It feels much more consistent. I use it every day.,product_feedback,positive,low,no_review
+LFX0889,I'm alarmed that the recovery address on my creator profile changed without my permission. I use the website.,account_access,negative,high,human_review
+LFX0890,"The price of my family plan is fair, but the invoice layout is confusing. I used a debit card.",billing,mixed,medium,no_review
+LFX0891,"The document preview loads quickly now, but the scroll bar still sticks. I'm on a laptop.",technical_support,mixed,medium,no_review
+LFX0892,Where can I track my backpack? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0893,"My charger arrived late, but the quality is excellent. I requested express delivery.",technical_support,mixed,medium,no_review
+LFX0894,Please stop sending promotional emails to my personal account. I use the website.,account_access,negative,medium,no_review
+LFX0895,The refund for my annual subscription is overdue and I need the money back urgently. I paid through the mobile app.,billing,negative,high,human_review
+LFX0896,The font selection is exactly what I was hoping for. I tried it during a demo.,product_feedback,positive,low,no_review
+LFX0897,How do I change the language on my personal account? I use the website.,account_access,neutral,low,no_review
+LFX0898,"The document preview loads quickly now, but the scroll bar still sticks. I'm using the desktop site.",technical_support,neutral,medium,no_review
+LFX0899,"The project board loads quickly now, but the scroll bar still sticks. I'm using a tablet.",technical_support,mixed,medium,no_review
+LFX0900,Does the listed price of my extra seat include tax? I paid online.,billing,neutral,low,no_review
+LFX0901,Where can I get a receipt for my trial conversion? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0902,"The price of my starter subscription is fair, but the invoice layout is confusing. I paid online.",billing,mixed,medium,no_review
+LFX0903,Where can I track my printer? I selected weekend delivery.,shipping,neutral,low,no_review
+LFX0904,It's frustrating that the document preview keeps losing my zoom setting. I'm on a laptop.,technical_support,negative,medium,no_review
+LFX0905,Verifying my business account was surprisingly easy. Thanks! I usually sign in on a tablet.,account_access,positive,medium,no_review
+LFX0906,How do I open the report editor in a separate window? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0907,Will I need to sign for my monitor? I requested express delivery.,shipping,neutral,low,no_review
+LFX0908,"Tracking says delivered, but my headset is missing. I'm worried. I chose standard delivery.",shipping,negative,high,human_review
+LFX0909,The dashboard displays dates one day ahead. Can you check the time zone setting? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0910,I received a sign-in code for my personal account without requesting one. Please investigate. I usually sign in on a tablet.,account_access,neutral,high,human_review
+LFX0911,Where can I update the display name on my student account? I use the mobile app.,account_access,neutral,low,no_review
+LFX0912,Thanks for making the renewal of my storage upgrade so easy. I paid through the mobile app.,billing,positive,low,no_review
+LFX0913,The settings page crashes on every launch and our whole team is blocked. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0914,Thanks for delivering my charger ahead of schedule. I selected weekend delivery.,shipping,positive,low,no_review
+LFX0915,Does the listed price of my trial conversion include tax? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0916,Does the listed price of my support package include tax? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0917,The dashboard crashes on every launch and our whole team is blocked. I'm on a laptop.,technical_support,negative,high,human_review
+LFX0918,Will I need to sign for my phone case? I requested express delivery.,shipping,neutral,low,no_review
+LFX0919,"The discount on my premium plan was great, but you charged me twice. I paid through the mobile app.",billing,mixed,high,human_review
+LFX0920,"The sidebar is beautiful, but it makes important controls harder to find. I tried it during a demo.",product_feedback,mixed,medium,no_review
+LFX0921,The sidebar is exactly what I was hoping for. I explored it after the update.,product_feedback,positive,low,no_review
+LFX0922,The fix worked perfectly and the project board opens instantly now. I'm using a tablet.,technical_support,positive,low,human_review
+LFX0923,Where can I track my headset? I selected weekend delivery.,shipping,positive,low,no_review
+LFX0924,Where can I get a receipt for my annual subscription? I paid online.,billing,neutral,low,human_review
+LFX0925,"The discount on my premium plan was great, but you charged me twice. I used a debit card.",billing,mixed,high,human_review
+LFX0926,Thanks for helping me regain access to my creator profile so quickly. I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0927,I love the new compact layout. It makes everything easier to follow. I use it every day.,product_feedback,positive,low,no_review
+LFX0928,How do I open the dashboard in a separate window? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0929,"The price of my team plan is fair, but the invoice layout is confusing. I paid online.",billing,mixed,medium,no_review
+LFX0930,I'm annoyed that the project board flickers whenever I resize the window. I'm using a tablet.,technical_support,negative,medium,no_review
+LFX0931,I'm disappointed that my monitor is still at the sorting depot past its due date. I requested express delivery.,shipping,negative,medium,no_review
+LFX0932,The toolbar is exactly what I was hoping for. I tried it during a demo.,product_feedback,positive,low,no_review
+LFX0933,Where can I update the display name on my member profile? I usually sign in on a tablet.,account_access,neutral,low,no_review
+LFX0934,I received a sign-in code for my family account without requesting one. Please investigate. I usually sign in on a tablet.,account_access,neutral,high,no_review
+LFX0935,I love the new toolbar. It makes everything easier to follow. I use it every day.,product_feedback,positive,low,no_review
+LFX0936,Thanks for making the renewal of my starter subscription so easy. I paid online.,billing,positive,low,no_review
+LFX0937,I received a sign-in code for my store account without requesting one. Please investigate. I use the website.,account_access,neutral,high,human_review
+LFX0938,I'm disappointed that my camera is still at the sorting depot past its due date. I chose standard delivery.,shipping,negative,medium,no_review
+LFX0939,The refund for my extra seat is overdue and I need the money back urgently. I paid through the mobile app.,billing,negative,high,human_review
+LFX0940,How do I open the analytics tab in a separate window? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0941,My camera was marked delivered to the wrong building and I can't find it. I'm upset. I chose standard delivery.,shipping,negative,high,human_review
+LFX0942,I dislike the new style of the home screen. I explored it after the update.,product_feedback,negative,low,no_review
+LFX0943,Where can I get a receipt for my family plan? I paid through the mobile app.,billing,neutral,medium,no_review
+LFX0944,Please reschedule the missed delivery of my camera and correct the invoice. I chose standard delivery.,shipping,neutral,medium,human_review
+LFX0945,I dislike the new style of the welcome screen. I tried it during a demo.,product_feedback,negative,low,no_review
+LFX0946,How do I open the analytics tab in a separate window? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0947,"The courier was helpful, but the box containing my printer arrived badly dented. I selected weekend delivery.",shipping,mixed,medium,no_review
+LFX0948,The file viewer crashes on every launch and our whole team is blocked. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0949,I received a sign-in code for my business account without requesting one. Please investigate. I usually sign in on a tablet.,account_access,neutral,high,human_review
+LFX0950,Where can I track my monitor? I requested express delivery.,billing,neutral,low,no_review
+LFX0951,The refund for my family plan is overdue and I need the money back urgently. I paid through the mobile app.,billing,negative,high,human_review
+LFX0952,The payment screen froze. Can you confirm whether my monthly plan payment went through? I used a debit card.,billing,neutral,high,human_review
+LFX0953,Which browsers support the document preview? I'm using the desktop site.,technical_support,neutral,low,no_review
+LFX0954,The payment screen froze. Can you confirm whether my trial conversion payment went through? I paid online.,billing,neutral,high,human_review
+LFX0955,Which browsers support the file viewer? I'm on a laptop.,technical_support,neutral,low,no_review
+LFX0956,"The discount on my trial conversion was great, but you charged me twice. I paid through the mobile app.",billing,mixed,high,human_review
+LFX0957,The calendar crashes on every launch and our whole team is blocked. I'm using a tablet.,technical_support,negative,high,human_review
+LFX0958,Does the listed price of my support package include tax? I used a debit card.,billing,neutral,low,no_review
+LFX0959,Is there a way to vote on future changes to the font selection? I use it every day.,product_feedback,positive,low,no_review
+LFX0960,"My phone case arrived late, but the quality is excellent. I chose standard delivery.",shipping,mixed,medium,no_review
+LFX0961,I received a sign-in code for my team profile without requesting one. Please investigate. I use the mobile app.,account_access,neutral,high,human_review
+LFX0962,Would you consider adding a preview of the compact layout? I explored it after the update.,product_feedback,neutral,low,no_review
+LFX0963,I find the color palette so cluttered that routine tasks take longer. I use it every day.,product_feedback,negative,medium,no_review
+LFX0964,Where can I update the display name on my personal account? I use the mobile app.,account_access,neutral,low,no_review
+LFX0965,Thanks for helping me regain access to my work account so quickly. I use the mobile app.,account_access,positive,low,no_review
+LFX0966,"The font selection is beautiful, but it makes important controls harder to find. I tried it during a demo.",product_feedback,mixed,medium,no_review
+LFX0967,How do I open the settings page in a separate window? I'm using the desktop site.,technical_support,neutral,low,no_review
+LFX0968,Where can I track my keyboard? I requested express delivery.,shipping,neutral,low,no_review
+LFX0969,I love the new navigation menu. It makes everything easier to follow. I explored it after the update.,product_feedback,positive,medium,no_review
+LFX0970,I love the new compact layout. It makes everything easier to follow. I tried it during a demo.,product_feedback,positive,low,no_review
+LFX0971,My backpack was marked delivered to the wrong building and I can't find it. I'm upset. I selected weekend delivery.,shipping,negative,high,human_review
+LFX0972,The refund for my premium plan is overdue and I need the money back urgently. I used a debit card.,billing,negative,high,human_review
+LFX0973,"The compact layout looks polished, but I preferred the old design. I explored it after the update.",product_feedback,mixed,low,no_review
+LFX0974,Verifying my store account was surprisingly easy. Thanks! I use the mobile app.,account_access,positive,low,no_review
+LFX0975,I'm worried someone else has signed in to my administrator profile. I usually sign in on a tablet.,account_access,negative,high,human_review
+LFX0976,Thanks for making the renewal of my premium plan so easy. I used a debit card.,billing,positive,low,no_review
+LFX0977,I'm frustrated that the receipt for my monthly plan still hasn't arrived. I paid online.,billing,negative,medium,no_review
+LFX0978,I'm disappointed that my monitor is still at the sorting depot past its due date. I selected weekend delivery.,shipping,negative,medium,no_review
+LFX0979,I received a sign-in code for my team profile without requesting one. Please investigate. I use the website.,account_access,neutral,high,human_review
+LFX0980,Where can I track my printer? I chose standard delivery.,shipping,neutral,low,no_review
+LFX0981,The message inbox freezes every time I save and I keep losing work. This is awful. I'm using the desktop site.,technical_support,negative,high,human_review
+LFX0982,Thanks for helping me regain access to my creator profile so quickly. I use the mobile app.,account_access,positive,low,no_review
+LFX0983,My monitor was marked delivered to the wrong building and I can't find it. I'm upset. I selected weekend delivery.,shipping,negative,high,human_review
+LFX0984,How do I open the calendar in a separate window? I'm using a tablet.,technical_support,neutral,low,no_review
+LFX0985,"The search panel looks great, but it takes a minute to load. I'm on a laptop.",technical_support,mixed,medium,no_review
+LFX0986,The search panel crashes on every launch and our whole team is blocked. I'm on a laptop.,technical_support,negative,high,no_review
+LFX0987,Where can I track my monitor? I chose standard delivery.,shipping,neutral,low,no_review
+LFX0988,I dislike the new style of the dark theme. I explored it after the update.,product_feedback,negative,low,no_review
+LFX0989,I'm frustrated that the receipt for my starter subscription still hasn't arrived. I paid online.,billing,negative,medium,no_review
+LFX0990,I find the navigation menu so cluttered that routine tasks take longer. I explored it after the update.,product_feedback,negative,medium,no_review
+LFX0991,Verifying my administrator profile was surprisingly easy. Thanks! I usually sign in on a tablet.,account_access,positive,low,no_review
+LFX0992,"The settings page loads quickly now, but the scroll bar still sticks. I'm on a laptop.",technical_support,mixed,medium,no_review
+LFX0993,I love the new icon set. It makes everything easier to follow. I tried it during a demo.,product_feedback,positive,low,no_review
+LFX0994,I find the toolbar so cluttered that routine tasks take longer. I explored it after the update.,product_feedback,negative,medium,no_review
+LFX0995,"Tracking says delivered, but my camera is missing. I'm worried. I selected weekend delivery.",shipping,negative,high,human_review
+LFX0996,I'm frustrated that the receipt for my support package still hasn't arrived. I paid online.,billing,negative,medium,no_review
+LFX0997,Where can I get a receipt for my premium plan? I paid through the mobile app.,billing,neutral,low,no_review
+LFX0998,The refund for my support package is overdue and I need the money back urgently. I paid online.,billing,negative,high,human_review
+LFX0999,Which browsers support the calendar? I'm using the desktop site.,technical_support,neutral,low,no_review
+LFX1000,How do I change the language on my team profile? I use the mobile app.,account_access,neutral,low,no_review
