@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 236" width="1120" height="236">
+<title>LabelForge AI • Annotation Intelligence Lab</title>
+<defs><linearGradient id="g"><stop stop-color="#0b2036"/><stop offset="1" stop-color="#08615e"/></linearGradient></defs>
+<rect width="1120" height="236" rx="24" fill="url(#g)"/>
+<g font-family="Arial,sans-serif" fill="#fff"><text x="48" y="56" font-size="15" letter-spacing="3" fill="#76ebd4" font-weight="bold">ANNOTATION INTELLIGENCE LAB</text>
+<text x="45" y="131" font-size="68" font-weight="bold">LabelForge <tspan fill="#76ebd4">AI</tspan></text>
+<text x="49" y="183" font-size="23" fill="#e1f1f4">Validate labels. Compare reviewers. Resolve disagreements.</text></g>
+<g transform="translate(820 12) scale(3.2)"><path d="M11 19L32 8L53 19L32 30Z" fill="#64efce"/><path d="M11 29L32 40L53 29V37L32 48L11 37Z" fill="#20b7aa"/><path d="M11 42L32 53L53 42V48L32 59L11 48Z" fill="#effefa"/></g></svg>
