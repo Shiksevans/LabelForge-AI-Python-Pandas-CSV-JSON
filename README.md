@@ -1,5 +1,6 @@
 ![LabelForge AI — Annotation Intelligence Lab](docs/labelforge/banner.svg)
 
+[![Open LabelForge AI](https://img.shields.io/badge/Live%20Demo-Open%20LabelForge-00766D)](https://labelforge-ai.streamlit.app/)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-143653)
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-00766D)
 ![pandas and Plotly](https://img.shields.io/badge/Analysis-pandas%20%2B%20Plotly-143653)
@@ -11,7 +12,7 @@ LabelForge AI helps reviewers find and resolve inconsistent labels in customer-s
 
 [Quick start](#quick-start) · [Screenshots](#screenshots) · [Methods and architecture](docs/labelforge/methods.md) · [Annotation handbook](guidelines/annotation_handbook.md)
 
-<!-- Add the verified public Streamlit URL here after deployment. -->
+**[Try the live demo](https://labelforge-ai.streamlit.app/)** · Open **Reviewer Agreement**, then choose **Expanded Demonstration**. The two simulated reviewers agree on 3,700 of 4,000 labels (92.50%). Open **Adjudication Workspace** and start the expanded demonstration to inspect the 300 differences. No upload is required.
 
 ## Quick start
 
@@ -107,6 +108,6 @@ Workspace backups contain readable message text, decisions and history. Store th
 .\.venv312\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The local Python 3.12 run for commit `504494d` passed 171 tests. The suite exercises schema validation, agreement calculations, dashboard interactions, session recovery and export protection. Some tests intentionally trigger blocked exports. Check the final unittest result.
+At commit `3f5cd59`, all 203 tests passed locally on Python 3.12. Combined statement and branch coverage was 84%. GitHub Actions runs the suite on Ubuntu for pushes and pull requests to `master`, enforces an 80% coverage threshold and retains the HTML report for 14 days. The suite exercises schema validation, agreement calculations, dashboard interactions, session recovery and export protection. Some tests intentionally trigger blocked exports. Check the final unittest result.
 
 Developed by **Evans Shikutwa** · [Project summary](examples/portfolio_listing.md)

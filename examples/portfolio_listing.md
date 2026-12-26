@@ -2,7 +2,7 @@
 
 **Evans Shikutwa** · Python, pandas, Streamlit, Plotly and openpyxl
 
-[Project and screenshots](../README.md) · [Evaluation methods](../docs/labelforge/methods.md)
+[Live demo](https://labelforge-ai.streamlit.app/) · [Project and screenshots](../README.md) · [Evaluation methods](../docs/labelforge/methods.md)
 
 ## Portfolio description
 
@@ -14,7 +14,7 @@ I designed a 60-message demonstration and a reproducible 1,000-message synthetic
 
 - Built a Python and pandas workflow for validating CSV and Excel annotations against configurable JSON schemas.
 - Implemented reviewer comparison, reference evaluation and interactive adjudication with history replay and protected exports.
-- Verified the application with 171 passing local tests at commit `504494d`, including dashboard interactions and workbook integrity checks.
+- Expanded the regression suite to 203 passing tests with 84% combined coverage locally. Configured GitHub Actions to enforce an 80% threshold and deployed the dashboard on Streamlit Community Cloud.
 
 ## Interview example
 
