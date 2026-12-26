@@ -396,12 +396,12 @@ class AdjudicationDashboardTests(unittest.TestCase):
         self.assertFalse(app.error)
 
         self.assertEqual(
-            app.metric[0].value,
+            next(m.value for m in app.metric if m.label == 'Total Disagreements'),
             "6",
         )
 
         self.assertEqual(
-            app.metric[1].value,
+            next(m.value for m in app.metric if m.label == 'Resolved'),
             "0",
         )
 
@@ -427,17 +427,17 @@ class AdjudicationDashboardTests(unittest.TestCase):
         self.assertFalse(app.error)
 
         self.assertEqual(
-            app.metric[1].value,
+            next(m.value for m in app.metric if m.label == 'Resolved'),
             "1",
         )
 
         self.assertEqual(
-            app.metric[2].value,
+            next(m.value for m in app.metric if m.label == 'Pending'),
             "5",
         )
 
         self.assertEqual(
-            app.metric[3].value,
+            next(m.value for m in app.metric if m.label == 'Completion'),
             "16.67%",
         )
 

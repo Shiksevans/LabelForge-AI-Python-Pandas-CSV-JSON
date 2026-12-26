@@ -23,6 +23,12 @@ from src.dashboard_utils import (
     read_uploaded_schema,
 )
 
+from src.session_utils import (
+    create_session_backup,
+    restore_session_backup,
+    generate_backup_filename,
+)
+
 from src.schema_config import (
     DEFAULT_ALLOWED,
     load_schema,
@@ -264,6 +270,134 @@ def render_adjudication_page():
 
         st.success(
             st.session_state.pop("adj_notice")
+        )
+
+    # SESSION RECOVERY CENTER
+
+    with st.expander(
+        "Save & Restore Workspace",
+        expanded=False,
+    ):
+
+        st.caption(
+            "Save your current progress or resume "
+            "a previously downloaded workspace."
+        )
+
+        save_column, restore_column = st.columns(2)
+
+        with save_column:
+
+            with st.container(border=True):
+
+                st.markdown("#### Save Workspace")
+
+                st.write(
+                    "Download your datasets, decisions, "
+                    "rationales and review history."
+                )
+
+                st.metric(
+                    "Saved Decisions",
+                    progress["resolved"],
+                )
+
+                try:
+
+                    backup_data = create_session_backup(
+                        workspace,
+                        workspace_name,
+                    )
+
+                    st.caption(
+                        f"Backup size: "
+                        f"{len(backup_data) / 1024:.2f} KB"
+                    )
+
+                    st.download_button(
+                        "Download Workspace Backup",
+                        data=backup_data,
+                        file_name=generate_backup_filename(),
+                        mime="application/json",
+                        type="primary",
+                        key=f"backup_{workspace_id}",
+                    )
+
+                except (ValueError, TypeError) as error:
+
+                    st.warning(
+                        f"Backup unavailable: {error}"
+                    )
+
+        with restore_column:
+
+            with st.container(border=True):
+
+                st.markdown("#### Restore Workspace")
+
+                st.write(
+                    "Upload a previously saved "
+                    "LabelForge AI backup file."
+                )
+
+                recovery_file = st.file_uploader(
+                    "Select workspace backup",
+                    type=["json"],
+                    key=f"recover_file_{workspace_id}",
+                )
+
+                confirm_restore = st.checkbox(
+                    "Replace my current workspace",
+                    key=f"confirm_restore_{workspace_id}",
+                )
+
+                restore_ready = (
+                    recovery_file is not None
+                    and confirm_restore
+                )
+
+                if st.button(
+                    "Restore Workspace",
+                    type="primary",
+                    disabled=not restore_ready,
+                    key=f"restore_button_{workspace_id}",
+                ):
+
+                    try:
+
+                        with st.spinner(
+                            "Validating and restoring workspace..."
+                        ):
+
+                            restored = restore_session_backup(
+                                recovery_file.getvalue()
+                            )
+
+                        initialize_workspace(
+                            restored["workspace"],
+                            restored["workspace_name"],
+                        )
+
+                        restored_progress = restored["progress"]
+
+                        st.session_state["adj_notice"] = (
+                            "Workspace restored successfully. "
+                            f"{restored_progress['resolved']} "
+                            "decisions recovered."
+                        )
+
+                        st.rerun()
+
+                    except Exception as error:
+
+                        st.error(
+                            f"Unable to restore workspace: {error}"
+                        )
+
+        st.warning(
+            "Workspace backups contain readable datasets "
+            "and decision history. Store them securely. "
+            "Only restore trusted backup files."
         )
 
     # PROGRESS OVERVIEW
