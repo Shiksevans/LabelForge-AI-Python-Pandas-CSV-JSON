@@ -6,6 +6,7 @@ from uuid import uuid4
 import pandas as pd
 import streamlit as st
 
+from src.expanded_adjudication import NAME, create_expanded_workspace, queue_page
 from src.adjudication_utils import (
     create_workspace,
     create_demo_workspace,
@@ -93,6 +94,7 @@ def render_adjudication_page():
             "Select workspace source",
             [
                 "Demonstration",
+                NAME,
                 "Upload Reviewer Files",
             ],
             horizontal=True,
@@ -117,6 +119,17 @@ def render_adjudication_page():
                 )
 
                 st.rerun()
+
+        elif mode == NAME:
+            st.caption("1,000 synthetic records with 300 simulated disagreements.")
+            if st.button("Start expanded demonstration", key="adj_start_expanded"):
+                try:
+                    new_workspace = create_expanded_workspace()
+                except (OSError, ValueError) as exc:
+                    st.error(f"Could not load expanded reviewers: {exc}")
+                else:
+                    initialize_workspace(new_workspace, NAME)
+                    st.rerun()
 
         else:
 
@@ -259,7 +272,7 @@ def render_adjudication_page():
         f"Active workspace: {workspace_name}"
     )
 
-    if workspace_name == "Synthetic Demonstration":
+    if workspace_name in ("Synthetic Demonstration", NAME):
 
         st.info(
             "You are reviewing disagreements between "
@@ -489,12 +502,28 @@ def render_adjudication_page():
         search=search,
     )
 
-    st.caption(
-        f"Showing {len(filtered)} of "
-        f"{progress['total']} disagreements."
-    )
-
-    if not filtered.empty:
+    matched = len(filtered)
+    if matched:
+        if progress["total"] > 25:
+            left, right = st.columns(2)
+            size = left.selectbox("Rows per page", [10, 25, 50, 100], index=1,
+                                  key=f"adj_size_{workspace_id}")
+            page_key = f"adj_page_{workspace_id}"
+            filter_key = f"adj_filters_{workspace_id}"
+            criteria = (status_filter, field_filter, search, size)
+            previous = st.session_state.get(page_key, 1)
+            if st.session_state.get(filter_key) != criteria:
+                previous = 1
+            st.session_state[filter_key] = criteria
+            filtered, current, pages = queue_page(filtered, previous, size)
+            if st.session_state.get(page_key) != current:
+                st.session_state[page_key] = current
+            right.selectbox("Queue page", list(range(1, pages + 1)), key=page_key)
+            first = (current - 1) * size + 1
+            st.caption(f"Showing {first} to {first + len(filtered) - 1} of {matched} matches "
+                       f"({progress['total']} total disagreements).")
+        else:
+            st.caption(f"Showing {matched} of {progress['total']} disagreements.")
 
         st.dataframe(
             filtered[
@@ -525,7 +554,7 @@ def render_adjudication_page():
                 f"{filtered.loc[i, 'field']} | "
                 f"{filtered.loc[i, 'adjudication_status']}"
             ),
-            key=f"record_{workspace_id}",
+            key=f"record_{workspace_id}_{filtered.index[0]}_{filtered.index[-1]}",
         )
 
         row = filtered.loc[selected_index]
