@@ -62,6 +62,7 @@ def render_agreement_page():
         "Analysis mode",
         [
             "Demonstration",
+            "Expanded Demonstration",
             "Upload Reviewer Files",
         ],
         horizontal=True,
@@ -87,6 +88,59 @@ def render_agreement_page():
 
         except Exception as error:
             st.error(f"Analysis failed: {error}")
+            return
+
+    elif mode == "Expanded Demonstration":
+
+        st.info(
+            "This demonstration uses 1,000 synthetic records "
+            "and two simulated reviewers with deliberately "
+            "introduced label differences. Results demonstrate "
+            "the evaluation workflow and do not establish "
+            "independent human reviewer reliability."
+        )
+
+        expanded_dir = ROOT / "data" / "expanded"
+
+        try:
+
+            with st.spinner(
+                "Analyzing 1,000 records and 4,000 paired labels..."
+            ):
+
+                source = pd.read_csv(
+                    expanded_dir / "unlabeled_source.csv",
+                    dtype=str,
+                    keep_default_na=False,
+                    encoding="utf-8-sig",
+                )
+
+                reviewer_a = pd.read_csv(
+                    expanded_dir / "reviewer_a.csv",
+                    dtype=str,
+                    keep_default_na=False,
+                    encoding="utf-8-sig",
+                )
+
+                reviewer_b = pd.read_csv(
+                    expanded_dir / "reviewer_b.csv",
+                    dtype=str,
+                    keep_default_na=False,
+                    encoding="utf-8-sig",
+                )
+
+                result = run_agreement_analysis(
+                    source,
+                    reviewer_a,
+                    reviewer_b,
+                    schema=DEFAULT_ALLOWED,
+                )
+
+        except Exception as error:
+
+            st.error(
+                f"Expanded analysis failed: {error}"
+            )
             return
 
     else:
@@ -717,7 +771,13 @@ def render_agreement_page():
             data=filtered.to_csv(
                 index=False
             ).encode("utf-8-sig"),
-            file_name="filtered_disagreements.csv",
+            file_name=(
+                "expanded_filtered_disagreements.csv"
+                if mode == "Expanded Demonstration"
+                else "uploaded_filtered_disagreements.csv"
+                if mode == "Upload Reviewer Files"
+                else "filtered_disagreements.csv"
+            ),
             mime="text/csv",
         )
 
@@ -759,7 +819,13 @@ def render_agreement_page():
     st.download_button(
         "Download complete ZIP report",
         data=result["archive"],
-        file_name="labelforge_agreement_reports.zip",
+        file_name=(
+            "labelforge_expanded_agreement_reports.zip"
+            if mode == "Expanded Demonstration"
+            else "labelforge_uploaded_agreement_reports.zip"
+            if mode == "Upload Reviewer Files"
+            else "labelforge_agreement_reports.zip"
+        ),
         mime="application/zip",
         type="primary",
     )
